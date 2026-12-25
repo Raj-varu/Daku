@@ -13,7 +13,7 @@ Authored for **Daku** (by **Raj Varu**).
 - **Features:** TextMate syntax highlighting (JS + TS), real-time diagnostics powered by `oxc` (LSP), and one-click **Run with Daku** / **Build Native Binary** commands.
 
 ## 3. Native HTTP Server (`Daku.serve`) & `fetch()`
-- **Goal:** Make Daku a drop-in, ultra-fast native backend runtime replacing Node.js/Bun for APIs.
+- **Goal:** Grow Daku's experimental native backend runtime for server APIs. Daku is not a browser frontend language or a drop-in Node.js/Bun replacement.
 - **Stack:** Pure-Rust `tokio` + `hyper` async HTTP/1.1 & HTTP/2 server and client wired directly into Daku's runtime.
 
 ## 4. Package Manager (`daku add` & `daku.toml`)

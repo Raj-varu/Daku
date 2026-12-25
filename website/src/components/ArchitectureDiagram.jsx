@@ -86,19 +86,19 @@ export default function ArchitectureDiagram() {
 
           <rect x="946" y="82" width="146" height="44" rx="8" fill="#0b0c12" stroke="rgba(34,197,94,0.3)" />
           <text x="956" y="101" fill="#4ade80" fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">HTTP Router</text>
-          <text x="956" y="117" fill="#9ca3af" fontSize="10.5">90,867 req/sec</text>
+          <text x="956" y="117" fill="#9ca3af" fontSize="10.5">backend route runtime</text>
 
           <rect x="788" y="138" width="146" height="44" rx="8" fill="#0b0c12" stroke="rgba(34,197,94,0.3)" />
           <text x="798" y="157" fill="#4ade80" fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">TCP / UDP / WS</text>
-          <text x="798" y="173" fill="#9ca3af" fontSize="10.5">102,697 msg/sec</text>
+          <text x="798" y="173" fill="#9ca3af" fontSize="10.5">basic server helpers</text>
 
           <rect x="946" y="138" width="146" height="44" rx="8" fill="#0b0c12" stroke="rgba(34,197,94,0.3)" />
           <text x="956" y="157" fill="#4ade80" fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">WebGPU (wgpu)</text>
-          <text x="956" y="173" fill="#9ca3af" fontSize="10.5">271x vs CPU Rust</text>
+          <text x="956" y="173" fill="#9ca3af" fontSize="10.5">built-in kernel + CPU fallback</text>
 
           <rect x="788" y="194" width="304" height="44" rx="8" fill="#0b0c12" stroke="rgba(34,197,94,0.3)" />
           <text x="800" y="213" fill="#4ade80" fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">Embedded redb ACID B-Tree</text>
-          <text x="800" y="229" fill="#9ca3af" fontSize="10.5">Zero C FFI • ~909,000 reads/sec • daku.config</text>
+          <text x="800" y="229" fill="#9ca3af" fontSize="10.5">Embedded key/value store • daku.config</text>
         </svg>
       </div>
 

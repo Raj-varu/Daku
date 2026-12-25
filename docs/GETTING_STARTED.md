@@ -1,6 +1,6 @@
 # Install and use Daku
 
-Daku currently installs from source. You need Rust 1.85 or newer and Git. The compiler builds native executables, so the generated program runs without the Daku compiler after it has been built (unless it depends on external files or services).
+Daku is an experimental **backend programming language**, not a frontend/browser language. It currently installs from source. You need Rust 1.85 or newer and Git. The compiler builds native executables, so the generated program runs without the Daku compiler after it has been built (unless it depends on external files or services).
 
 ## 1. Get the source and build the compiler
 

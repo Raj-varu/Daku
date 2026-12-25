@@ -18,7 +18,7 @@
         "os": "Linux",
         "database_os": "Linux",
         "display_name": "daku",
-        "notes": "Pure-Rust AOT JavaScript & TypeScript compiler and zero-alloc HTTP runtime by Raj Varu",
+        "notes": "Experimental Rust-based AOT backend language and HTTP runtime with JavaScript/TypeScript-inspired syntax, by Raj Varu",
         "versus": "None"
       }
     }

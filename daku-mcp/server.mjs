@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Daku v1.0.0 — Official Model Context Protocol (MCP) Server
+ * Daku v0.1.0 — Experimental Backend Language MCP Server
  * Authored for Daku (by Raj Varu).
  *
  * Exposes Daku's complete language docs, API reference, working examples,
@@ -16,7 +16,9 @@ import readline from 'node:readline';
 const DAKU_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const DAKU_EXE = path.join(DAKU_ROOT, 'target', 'release', process.platform === 'win32' ? 'daku.exe' : 'daku');
 
-const API_REFERENCE = `# Daku v1.0.0 — Complete Language & Standard Library Reference (by Raj Varu)
+const API_REFERENCE = `# Daku v0.1.0 — Experimental Backend Language Reference
+
+Daku is a Rust-based native backend language with JavaScript/TypeScript-inspired syntax. It is not a frontend or browser language and has no DOM runtime. The language and APIs are experimental; consult the source and examples for the supported subset.
 
 ## File Extension & Syntax
 - Extension: \`.daku\` (optional in CLI: \`daku run hello\` auto-resolves \`hello.daku\`)
@@ -25,26 +27,26 @@ const API_REFERENCE = `# Daku v1.0.0 — Complete Language & Standard Library Re
 
 ## Built-in Runtime APIs
 - Output: \`print(...)\`, \`console.log(...)\`
-- Express-Style HTTP (90k–1.65M req/sec):
+- Backend HTTP:
   - \`const app = Daku.app();\`
-  - \`app.static("/hello", "Hello!");\` (network-layer 0ms static bypass with \`X-Daku-Static: BYPASS\`)
+  - \`app.static("/hello", "Hello!");\` — constant text response route
   - \`app.get("/path", (req, res) => { res.send("ok"); });\`
   - \`app.get("/api", (req, res) => { res.json({ ok: true }); });\`
   - \`app.post("/submit", (req, res) => { res.send("done"); });\`
   - \`app.listen(3000);\`
 - Raw Sockets & WebSockets:
-  - \`Daku.wsServe(4002)\` — RFC 6455 WebSocket server (102k+ msg/sec)
-  - \`Daku.tcpServe(4001)\` — Raw TCP server (87k+ msg/sec)
+  - \`Daku.wsServe(4002)\` — basic WebSocket server helper
+  - \`Daku.tcpServe(4001)\` — basic TCP server helper
   - \`Daku.udpServe(4005)\` — Raw UDP datagram server
 - WebGPU Compute (\`wgpu\` + WGSL):
   - \`Daku.gpuInfo()\` — Active GPU adapter & mode
-  - \`Daku.gpuCompute(n)\` — Auto-offloaded WGSL compute shader (271x faster than CPU Rust)
-- Pure-Rust Embedded Database (\`redb\` ACID B-Tree, ~909k reads/sec):
+  - \`Daku.gpuCompute(n)\` — built-in compute workload with CPU fallback; no arbitrary user shaders
+- Embedded key/value storage (\`redb\`):
   - \`let db = Daku.kvOpen("app.redb");\`
   - \`Daku.kvSet(db, "key", "value");\`
   - \`Daku.kvGet(db, "key");\`
 - Core Built-ins:
-  - \`JSON.parse(str)\` (AVX2/NEON SIMD \`sonic-rs\` + shape cache)
+  - \`JSON.parse(str)\` — JSON parsing
   - \`JSON.stringify(val)\`
   - \`Math.abs(x)\`, \`Math.max(a, b)\`, \`Math.min(a, b)\`, \`Math.sqrt(x)\`
   - \`Date.now()\`, \`sleep(ms)\`, \`Promise.resolve(val)\`
@@ -71,18 +73,18 @@ max_concurrent = 10000
 - \`daku test [dir]\` — Run all \`*_test.daku\` suites
 - \`daku init [dir]\` — Scaffold new Daku project
 - \`daku add <pkg>\` — Install package into \`daku_modules/\`
-- \`daku migrate [dir]\` — Auto-convert Node.js/Express project to Daku
+- \`daku migrate [dir]\` — best-effort migration helper with limited coverage
 `;
 
 const TOOLS = [
   {
     name: 'daku_get_docs',
-    description: 'Get the complete Daku v1.0.0 architecture, vision, benchmarks, and project context.',
+    description: 'Get the Daku v0.1.0 experimental backend language architecture, benchmark context, and project notes.',
     inputSchema: { type: 'object', properties: {} },
   },
   {
     name: 'daku_get_api_reference',
-    description: 'Get the complete Daku v1.0.0 language syntax, standard library APIs, pure-Daku packages, daku.config options, and CLI commands.',
+    description: 'Get the current syntax subset, backend runtime APIs, daku.config options, and CLI commands.',
     inputSchema: { type: 'object', properties: {} },
   },
   {
@@ -97,7 +99,7 @@ const TOOLS = [
   },
   {
     name: 'daku_run_code',
-    description: 'Compile and execute a snippet of Daku (.daku) code natively using the Daku v1.0.0 compiler and return its output.',
+    description: 'Compile and execute a snippet of Daku (.daku) code natively using the Daku v0.1.0 backend compiler and return its output.',
     inputSchema: {
       type: 'object',
       properties: {

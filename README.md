@@ -3,16 +3,16 @@
 
   # Daku
 
-  **A JavaScript and TypeScript inspired language that compiles to native executables.**
+  **An experimental backend language with JavaScript and TypeScript inspired syntax.**
 
   [Getting started](docs/GETTING_STARTED.md) · [Examples](examples/README.md) · [Benchmark report](benchmarks/cross-language/REPORT.md) · [Interactive report](benchmarks/cross-language/REPORT.html) · [VS Code extension](vscode-daku)
 </div>
 
 ---
 
-Daku is an experimental language implemented in Rust. It uses Oxc to parse JavaScript and TypeScript syntax, lowers supported programs into Daku IR, applies optimization passes, and emits native code with Cranelift.
+Daku is an experimental **backend programming language** implemented in Rust. It uses Oxc to parse JavaScript and TypeScript inspired syntax, lowers supported programs into Daku IR, applies optimization passes, and emits native code with Cranelift.
 
-Daku is **not** a browser runtime or a drop-in replacement for Node.js. It supports an evolving language subset and its own runtime APIs. Check the examples and current source before porting a JavaScript project.
+Daku is for server-side services and native command-line programs. It is **not a frontend language**: it does not run in browsers and has no DOM or browser UI runtime. Daku is also not a drop-in replacement for Node.js; it supports an evolving language subset and its own runtime APIs. Check the examples and current source before porting a JavaScript project.
 
 ## Quick start
 

@@ -31,14 +31,14 @@ print(findById(db, "product_3"));
 
 const app = Daku.app();
 
-// 0ms static bypass health check
+// static health check route
 app.static("/health", "OK");
 
 // Root API overview
 app.get("/", (req, res) => {
     res.json({
         service: "DakuShop E-Commerce API",
-        engine: "Daku v1.0.0",
+        engine: "Daku backend",
         database: "Pure-Daku Mongoose ODM",
         port: 3010
     });

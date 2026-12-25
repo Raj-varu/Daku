@@ -12,7 +12,7 @@ use clap::{Parser, Subcommand};
     name = "daku",
     version = "0.1.0",
     author = "Raj Varu",
-    about = "Daku — Pure-Rust AOT JavaScript & TypeScript Compiler"
+    about = "Daku — Experimental Rust-based AOT backend language with JavaScript/TypeScript-inspired syntax"
 )]
 struct Cli {
     #[command(subcommand)]

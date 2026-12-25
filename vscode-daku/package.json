@@ -1,7 +1,7 @@
 {
   "name": "daku-lang",
   "displayName": "Daku Language",
-  "description": "Syntax highlighting and one-click native Run/Build for Daku (.daku) by Raj Varu",
+  "description": "Editor support for Daku, an experimental native backend language (not a browser frontend language)",
   "version": "0.1.0",
   "publisher": "rajvaru",
   "icon": "images/daku-icon.png",

@@ -4,6 +4,7 @@
 
 ## 1. Identity & Core Vision
 - **Language / Runtime Name:** Daku (`DAKU`)
+- **Category:** Experimental backend programming language; not a frontend/browser language and no DOM or browser UI runtime.
 - **Author:** Raj Varu
 - **File Extension:** `.daku`
 - **Dual-Mode Syntax:** `.daku` files automatically handle both plain untyped JavaScript and statically typed TypeScript syntax in a single pass via `oxc` (zero configuration).

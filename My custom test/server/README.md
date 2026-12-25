@@ -1,6 +1,6 @@
 # DakuShop E-Commerce Server
 
-An e-commerce HTTP API built in **Daku v1.0.0** using `Daku.app()` and the Pure-Daku **`mongoose`** ODM (`daku_modules/mongoose`).
+An experimental e-commerce backend HTTP API built with Daku, a Rust-based native backend language with JavaScript/TypeScript-inspired syntax. Daku is not a frontend or browser language. This example uses `Daku.app()` and a local Pure-Daku `mongoose`-style module backed by embedded storage.
 
 ## Run the Server
 
@@ -14,7 +14,7 @@ From `E:\Projects\Daku`:
 
 | Method | Path | Description |
 | :--- | :--- | :--- |
-| `GET` | `/health` | 0ms static bypass health check |
+| `GET` | `/health` | static health check route |
 | `GET` | `/` | API overview and route list |
 | `GET` | `/api/products` | List all products from `ecommerce.redb` |
 | `GET` | `/api/products/1` | Get product 1 |
