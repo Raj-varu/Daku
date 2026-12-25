@@ -1,6 +1,6 @@
 {
   "schema": "daku-benchmark-report-v2",
-  "generatedAt": "2026-12-25T14:21:14+05:30",
+  "generatedAt": "2026-12-25T14:26:10+05:30",
   "cpuGeneratedAt": "2026-12-25T13:23:56.6620328+05:30",
   "gpuGeneratedAt": "2026-12-25T14:10:35.7443909+05:30",
   "host": {

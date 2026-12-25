@@ -27,7 +27,7 @@ From the repository root, use PowerShell:
 
 The HTTP section uses the open-source `oha` load generator. If it is not installed in the suite's local tools folder, install it with `cargo install oha --root .\benchmarks\cross-language\tools --locked`.
 
-The scripts update one canonical report in three formats: readable Markdown (`REPORT.md`), interactive self-contained HTML (`REPORT.html`), and combined raw data (`REPORT.json`). The HTML page has workload and implementation filters, a GPU/CPU comparison chart, and expandable methodology tables. Download `REPORT.html` and open it in a browser for the interactive view; GitHub displays the Markdown version in the repository.
+The scripts update one canonical report in three formats: readable Markdown (`REPORT.md`), interactive self-contained HTML (`REPORT.html`), and combined raw data (`REPORT.json`). It includes percentage time comparisons for Daku against each CPU implementation, plus throughput and p95 latency comparisons for HTTP. Positive means Daku used less time or had higher throughput; negative means the comparator performed better. The HTML page has workload and implementation filters, a GPU/CPU comparison chart, and expandable methodology tables. Download `REPORT.html` and open it in a browser for the interactive view; GitHub displays the Markdown version in the repository.
 
 The GPU workload is run separately because it only has a matching implementation in Daku's current suite. After the CPU suite, run:
 

@@ -1,6 +1,6 @@
 # Daku benchmark report
 
-Generated: 2026-12-25T14:21:14+05:30
+Generated: 2026-12-25T14:26:10+05:30
 
 This is the combined CPU, HTTP, and GPU report. The [interactive HTML version](REPORT.html) adds workload and implementation filters.
 
@@ -24,9 +24,20 @@ Median whole-process time in milliseconds; lower is faster. Process launch is in
 | object | 13.818 | 66.973 | 32.014 | 10.874 | 98.583 | 11.496 |
 | hof | 13.197 | 84.072 | 38.902 | 13.988 | 140.236 | 20.768 |
 
+**Daku time change versus each implementation**
+Positive means Daku used less time; negative means Daku used more. Formula: `(other median − Daku median) / other median × 100`.
+
+| Workload | Node.js/V8 | Bun/JSC | Rust | Java/HotSpot | C++/MSVC |
+|---|---:|---:|---:|---:|---:|
+| numeric | +79.3% | +68.1% | -98.9% | +80.4% | +2.4% |
+| calls | +69.7% | +45.0% | -100.6% | +79.8% | -72.1% |
+| array | +82.9% | +64.4% | +21.3% | +89.6% | +7.5% |
+| object | +79.4% | +56.8% | -27.1% | +86.0% | -20.2% |
+| hof | +84.3% | +66.1% | +5.7% | +90.6% | +36.5% |
+
 ## GPU versus CPU fallback
 
-Same Daku kernel: **2,000,000 elements × 64 iterations**. GPU mode median: **702.301 ms**; CPU fallback median: **2,447.045 ms**; GPU speedup: **3.48×**.
+Same Daku kernel: **2,000,000 elements × 64 iterations**. GPU mode median: **702.301 ms**; CPU fallback median: **2,447.045 ms**; GPU speedup: **3.48×**; GPU time change: **+71.3%** (positive means less time).
 
 | Mode | Median ms | Mean ms | Std dev ms | Range ms | Runs | Checksum |
 |---|---:|---:|---:|---:|---:|---:|
@@ -47,6 +58,17 @@ Median requests per second and p95 latency for one static plaintext route; this 
 | Rust | 79,910.7 | 0.751 | 1.106 | 1.544 | 0 |
 | Java/HotSpot | 44,482.5 | 1.282 | 2.555 | 3.730 | 0 |
 | C++/MSVC | 81,417.5 | 0.719 | 1.097 | 1.784 | 0 |
+
+**Daku HTTP percentage difference versus each implementation**
+Positive throughput means Daku served more requests per second. Positive p95 means Daku had lower p95 latency. Both use `(Daku − comparator) / comparator × 100` for throughput and `(comparator − Daku) / comparator × 100` for latency.
+
+| Compared with | Throughput change | p95 time change |
+|---|---:|---:|
+| Node.js/V8 | +189.7% | +68.8% |
+| Bun/JSC | +71.4% | +42.7% |
+| Rust | -4.9% | -3.4% |
+| Java/HotSpot | +70.8% | +55.2% |
+| C++/MSVC | -6.7% | -4.3% |
 
 ## More CPU-suite results
 

@@ -52,7 +52,7 @@ The [`examples/`](examples/README.md) directory contains small, focused programs
 
 ## Benchmark snapshot
 
-The [benchmark report](benchmarks/cross-language/REPORT.md) puts the CPU, HTTP, and GPU-versus-CPU results together; an [interactive HTML version](benchmarks/cross-language/REPORT.html) adds filters and a GPU comparison chart. On this machine, GPU mode was about 3.5× faster by median whole-process time for Daku's built-in compute workload. The CPU suite's Daku integer-loop median was 23.4 ms, and its minimal HTTP server handled about 76,000 requests/s. These are local measurements, not universal language rankings.
+The [benchmark report](benchmarks/cross-language/REPORT.md) puts the CPU, HTTP, and GPU-versus-CPU results together, including percentage comparisons against each CPU implementation; an [interactive HTML version](benchmarks/cross-language/REPORT.html) adds filters and a GPU comparison chart. On this machine, GPU mode was about 3.5× faster by median whole-process time for Daku's built-in compute workload. The CPU suite's Daku integer-loop median was 23.4 ms, and its minimal HTTP server handled about 76,000 requests/s. These are local measurements, not universal language rankings.
 
 ## Project map
 

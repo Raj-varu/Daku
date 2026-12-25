@@ -57,6 +57,18 @@ def fmt(value, digits=3) -> str:
     return f"{value:,.{digits}f}"
 
 
+def pct(value) -> str:
+    if value is None:
+        return "—"
+    return f"{value:+.1f}%"
+
+
+def daku_time_change(daku_ms, other_ms):
+    if not daku_ms or not other_ms:
+        return None
+    return (other_ms - daku_ms) / other_ms * 100
+
+
 def md_table(headers, rows):
     lines = ["| " + " | ".join(headers) + " |", "|" + "|".join(["---"] + ["---:"] * (len(headers) - 1)) + "|"]
     lines.extend("| " + " | ".join(str(cell) for cell in row) + " |" for row in rows)
@@ -124,6 +136,21 @@ def markdown_report(data):
             md_table(["Workload"] + impls, matrix),
             "",
         ]
+        by_key = {(r["Workload"], r["Implementation"]): r.get("MedianMs") for r in cpu.get("runtime", [])}
+        daku_impl = next((name for name in impls if name == "Daku"), None)
+        peers = [name for name in impls if name != daku_impl]
+        if daku_impl and peers:
+            change_rows = []
+            for workload in cpu.get("workloads", []):
+                daku_ms = by_key.get((workload, daku_impl))
+                change_rows.append([workload] + [pct(daku_time_change(daku_ms, by_key.get((workload, peer)))) for peer in peers])
+            lines += [
+                "**Daku time change versus each implementation**",
+                "Positive means Daku used less time; negative means Daku used more. Formula: `(other median − Daku median) / other median × 100`.",
+                "",
+                md_table(["Workload"] + peers, change_rows),
+                "",
+            ]
     else:
         lines += ["## CPU runtime snapshot", "", "Run `run.ps1` to collect the CPU, startup, memory, HTTP, and build results.", ""]
 
@@ -135,7 +162,7 @@ def markdown_report(data):
             g = next((r for r in result_rows if r["Mode"] == "GPU"), {})
             c = next((r for r in result_rows if r["Mode"] == "CPU"), {})
             lines += [
-                f"Same Daku kernel: **{gpu.get('workload', {}).get('elements', '?'):,} elements × {gpu.get('workload', {}).get('iterationsPerElement', '?')} iterations**. GPU mode median: **{fmt(g.get('MedianMs'))} ms**; CPU fallback median: **{fmt(c.get('MedianMs'))} ms**; GPU speedup: **{ratio:.2f}×**." if ratio else "GPU results are available below.",
+                f"Same Daku kernel: **{gpu.get('workload', {}).get('elements', '?'):,} elements × {gpu.get('workload', {}).get('iterationsPerElement', '?')} iterations**. GPU mode median: **{fmt(g.get('MedianMs'))} ms**; CPU fallback median: **{fmt(c.get('MedianMs'))} ms**; GPU speedup: **{ratio:.2f}×**; GPU time change: **{pct(daku_time_change(g.get('MedianMs'), c.get('MedianMs')))}** (positive means less time)." if ratio else "GPU results are available below.",
                 "",
                 md_table(
                     ["Mode", "Median ms", "Mean ms", "Std dev ms", "Range ms", "Runs", "Checksum"],
@@ -161,6 +188,19 @@ def markdown_report(data):
             ),
             "",
         ]
+        daku_http = next((r for r in http_rows if r.get("implementation") == "Daku AOT"), None)
+        if daku_http:
+            peer_rows = [r for r in http_rows if r is not daku_http]
+            lines += [
+                "**Daku HTTP percentage difference versus each implementation**",
+                "Positive throughput means Daku served more requests per second. Positive p95 means Daku had lower p95 latency. Both use `(Daku − comparator) / comparator × 100` for throughput and `(comparator − Daku) / comparator × 100` for latency.",
+                "",
+                md_table(
+                    ["Compared with", "Throughput change", "p95 time change"],
+                    [[r.get("implementation", "?"), pct((daku_http.get("rps_median", 0) - r.get("rps_median", 0)) / r.get("rps_median", 1) * 100), pct((r.get("p95_median_ms", 0) - daku_http.get("p95_median_ms", 0)) / r.get("p95_median_ms", 1) * 100)] for r in peer_rows],
+                ),
+                "",
+            ]
 
         lines += ["## More CPU-suite results", "", "<details>", "<summary>Startup, memory, build times, and per-run details</summary>", ""]
         startup = cpu.get("startup", [])
@@ -204,8 +244,8 @@ def html_report(data):
 <nav class="nav"><a href="#overview">Overview</a><a href="#gpu">GPU vs CPU</a><a href="#runtime">CPU workloads</a><a href="#http">HTTP</a><a href="#details">Details</a><a href="REPORT.json">Raw JSON</a><button class="btn" onclick="window.print()">Print / save PDF</button></nav>
 <section id="overview"><h2>At a glance</h2><div class="cards" id="cards"></div><p class="muted" id="host"></p></section>
 <section id="gpu"><h2>GPU and CPU fallback</h2><p id="gpuDesc" class="muted"></p><div id="gpuChart"></div><div class="note" id="gpuNote"></div></section>
-<section id="runtime"><h2>CPU runtime by workload</h2><p class="muted">Median wall-clock process time in milliseconds, including launch. Lower is faster.</p><div class="controls"><label>Workload<select id="workloadFilter"></select></label><label>Implementation<select id="implFilter"></select></label></div><div class="table-scroll"><table><thead id="cpuHead"></thead><tbody id="cpuBody"></tbody></table></div></section>
-<section id="http"><h2>HTTP static response</h2><p class="muted">One minimal plaintext route. This is not a full framework comparison.</p><div class="table-scroll"><table><thead><tr><th>Implementation</th><th>Median req/s</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th><th>Errors</th></tr></thead><tbody id="httpBody"></tbody></table></div></section>
+<section id="runtime"><h2>CPU runtime by workload</h2><p class="muted">Median wall-clock process time in milliseconds, including launch. Positive percentage means Daku used less time than the selected comparator; negative means more.</p><div class="controls"><label>Workload<select id="workloadFilter"></select></label><label>Implementation<select id="implFilter"></select></label></div><div class="table-scroll"><table><thead id="cpuHead"></thead><tbody id="cpuBody"></tbody></table></div></section>
+<section id="http"><h2>HTTP static response</h2><p class="muted">One minimal plaintext route. Throughput % is Daku's request-rate change; p95 % is Daku's latency reduction. Positive is better for both.</p><div class="table-scroll"><table><thead><tr><th>Implementation</th><th>Median req/s</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th><th>Daku req/s change</th><th>Daku p95 reduction</th><th>Errors</th></tr></thead><tbody id="httpBody"></tbody></table></div></section>
 <section id="details"><h2>Method and additional results</h2><details><summary>Fresh-process startup</summary><div class="table-scroll"><table id="startupTable"></table></div></details><details><summary>Peak working set</summary><div class="table-scroll"><table id="memoryTable"></table></div></details><details><summary>Build times</summary><div class="table-scroll"><table id="buildTable"></table></div></details><details><summary>Method and limits</summary><div id="methodText"></div></details></section>
 <footer>Numbers are specific to the recorded machine, tools, and workloads. The Daku GPU API runs one built-in kernel; no equivalent GPU programs from other languages are included.<br>Self-contained report; no external libraries or network requests.</footer>
 </main><script id="report-data" type="application/json">__DATA__</script>
@@ -223,15 +263,15 @@ const cards=document.getElementById('cards');
 const gd=document.getElementById('gpuDesc'),gc=document.getElementById('gpuChart'),gn=document.getElementById('gpuNote');
 if(g&&c){gd.textContent=`Same kernel: ${fmt(gpu.workload.elements,0)} elements × ${gpu.workload.iterationsPerElement} iterations. ${gpu.host.GPU} via ${gpu.host.GPUBackend}.`;
  const max=Math.max(g.MedianMs,c.MedianMs);[['GPU',g,'gpu'],['CPU fallback',c,'cpu']].forEach(([label,row,cls])=>{const line=document.createElement('div');line.className='barrow';line.append(cell('strong',label));const track=document.createElement('div');track.className='track';const bar=document.createElement('div');bar.className='bar '+cls;bar.style.width=`${Math.max(2,row.MedianMs/max*100)}%`;track.append(bar);line.append(track,cell('span',`${fmt(row.MedianMs)} ms`));gc.append(line)});
- gn.textContent=`GPU mode was ${fmt(speed,2)}× faster by median whole-process time. Both modes returned checksum ${g.Checksum}; all ${g.Runs} measured runs per mode matched.`;
+ const reduction=(c.MedianMs-g.MedianMs)/c.MedianMs*100;gn.textContent=`GPU mode was ${fmt(speed,2)}× faster and used ${fmt(reduction,1)}% less time by median whole-process time. Both modes returned checksum ${g.Checksum}; all ${g.Runs} measured runs per mode matched.`;
 }else{gd.textContent='No GPU benchmark data yet. Run the GPU benchmark script to add it to this report.';gn.textContent='GPU result missing.'}
 const run=cpu?.runtime||[],workloads=cpu?.workloads||[],impls=[...new Set(run.map(x=>x.Implementation))];
 const wf=document.getElementById('workloadFilter'),inf=document.getElementById('implFilter');
 [['All workloads','*'],...workloads.map(x=>[x,x])].forEach(([t,v])=>{const o=cell('option',t);o.value=v;wf.append(o)});
 [['All implementations','*'],...impls.map(x=>[x,x])].forEach(([t,v])=>{const o=cell('option',t);o.value=v;inf.append(o)});
-const head=document.getElementById('cpuHead');head.append(Object.assign(document.createElement('tr'),{innerHTML:'<th>Workload</th><th>Implementation</th><th>Median ms</th><th>Mean ms</th><th>Std dev ms</th><th>Checksum</th>'}));
-function renderCpu(){const body=document.getElementById('cpuBody');body.replaceChildren();run.filter(x=>(wf.value==='*'||x.Workload===wf.value)&&(inf.value==='*'||x.Implementation===inf.value)).forEach(x=>{const tr=document.createElement('tr');[x.Workload,x.Implementation,fmt(x.MedianMs),fmt(x.MeanMs),fmt(x.StdDevMs),x.Checksum].forEach(v=>tr.append(cell('td',v)));body.append(tr)})}wf.onchange=inf.onchange=renderCpu;renderCpu();
-const http=cpu?.http?.results||[];http.forEach(x=>{const tr=document.createElement('tr');[x.implementation,fmt(x.rps_median,1),fmt(x.p50_median_ms),fmt(x.p95_median_ms),fmt(x.p99_median_ms),x.errors].forEach(v=>tr.append(cell('td',v)));document.getElementById('httpBody').append(tr)});
+const head=document.getElementById('cpuHead');head.append(Object.assign(document.createElement('tr'),{innerHTML:'<th>Workload</th><th>Implementation</th><th>Median ms</th><th>Daku time change</th><th>Mean ms</th><th>Std dev ms</th><th>Checksum</th>'}));
+function renderCpu(){const body=document.getElementById('cpuBody');body.replaceChildren();run.filter(x=>(wf.value==='*'||x.Workload===wf.value)&&(inf.value==='*'||x.Implementation===inf.value)).forEach(x=>{const daku=run.find(y=>y.Workload===x.Workload&&y.Implementation==='Daku');const change=x.Implementation==='Daku'||!daku?'—':`${((x.MedianMs-daku.MedianMs)/x.MedianMs*100)>=0?'+':''}${fmt((x.MedianMs-daku.MedianMs)/x.MedianMs*100,1)}%`;const tr=document.createElement('tr');[x.Workload,x.Implementation,fmt(x.MedianMs),change,fmt(x.MeanMs),fmt(x.StdDevMs),x.Checksum].forEach(v=>tr.append(cell('td',v)));body.append(tr)})}wf.onchange=inf.onchange=renderCpu;renderCpu();
+const http=cpu?.http?.results||[],dakuHttp=http.find(x=>x.implementation==='Daku AOT');http.forEach(x=>{const throughput=x.implementation==='Daku AOT'||!dakuHttp?'—':`${((dakuHttp.rps_median-x.rps_median)/x.rps_median*100)>=0?'+':''}${fmt((dakuHttp.rps_median-x.rps_median)/x.rps_median*100,1)}%`;const latency=x.implementation==='Daku AOT'||!dakuHttp?'—':`${((x.p95_median_ms-dakuHttp.p95_median_ms)/x.p95_median_ms*100)>=0?'+':''}${fmt((x.p95_median_ms-dakuHttp.p95_median_ms)/x.p95_median_ms*100,1)}%`;const tr=document.createElement('tr');[x.implementation,fmt(x.rps_median,1),fmt(x.p50_median_ms),fmt(x.p95_median_ms),fmt(x.p99_median_ms),throughput,latency,x.errors].forEach(v=>tr.append(cell('td',v)));document.getElementById('httpBody').append(tr)});
 function fillTable(id,headers,rows){const t=document.getElementById(id),h=document.createElement('tr');headers.forEach(v=>h.append(cell('th',v)));t.append(h);rows.forEach(row=>{const tr=document.createElement('tr');row.forEach(v=>tr.append(cell('td',v)));t.append(tr)})}
 fillTable('startupTable',['Implementation','Median ms','p10 ms','p90 ms','Runs'],(cpu?.startup||[]).map(x=>[x.Implementation,fmt(x.MedianMs),fmt(x.P10Ms),fmt(x.P90Ms),x.Runs]));
 fillTable('memoryTable',['Workload','Implementation','Peak MiB','Runs'],(cpu?.memory||[]).map(x=>[x.Workload,x.Implementation,fmt(x.MedianPeakWorkingSetMiB,2),x.Runs]));
