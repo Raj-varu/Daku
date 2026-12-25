@@ -52,7 +52,7 @@ The [`examples/`](examples/README.md) directory contains small, focused programs
 
 ## Benchmark snapshot
 
-The checked-in [cross-language report](benchmarks/cross-language/REPORT.md) compares Daku with Node.js, Bun, Rust, Java, and C++ for selected CPU workloads and a small HTTP server test. On that specific test machine, the median process-level runtime for Daku's integer loop was 23.4 ms; the minimal HTTP server handled about 76,000 requests/s. These are local measurements, not universal language rankings. The report documents versions, methodology, raw results, and limits.
+The checked-in [cross-language report](benchmarks/cross-language/REPORT.md) compares Daku with Node.js, Bun, Rust, Java, and C++ for selected CPU workloads and a small HTTP server test. The separate [GPU report](benchmarks/cross-language/GPU_REPORT.md) compares Daku's GPU mode with its CPU fallback for the current built-in compute workload. On this machine, GPU mode was about 3.4× faster by median whole-process time for that workload; the CPU suite's Daku integer-loop median was 23.4 ms, and its minimal HTTP server handled about 76,000 requests/s. These are local measurements, not universal language rankings. Each report documents its methodology and limits.
 
 ## Project map
 

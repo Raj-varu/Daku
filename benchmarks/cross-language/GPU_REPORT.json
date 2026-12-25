@@ -1,0 +1,85 @@
+{
+  "schema": "daku-gpu-benchmark-v1",
+  "generatedAt": "2026-12-25T14:10:35.7443909+05:30",
+  "host": {
+    "CPU": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+    "PhysicalCores": 4,
+    "LogicalProcessors": 8,
+    "RAM_GiB": 23.8,
+    "OS": "Microsoft Windows 11 Home Single Language",
+    "OSBuild": "26300",
+    "GPU": "NVIDIA GeForce GTX 1650",
+    "GPUBackend": "Vulkan"
+  },
+  "workload": {
+    "name": "Daku fixed compute kernel",
+    "elements": 2000000,
+    "iterationsPerElement": 64,
+    "description": "For each element, initialize x=i*0.001, perform x=sin(x)*cos(x)+0.5 64 times, then sum all output values and return the integer checksum."
+  },
+  "method": {
+    "metric": "wall-clock whole-process time, including executable startup and (for GPU mode) adapter initialization, shader/pipeline creation, dispatch, synchronization, and readback",
+    "warmupProcesses": 3,
+    "measuredProcessesPerMode": 15,
+    "modeConfig": "Separate working directories set daku.config to gpu=true or gpu=false",
+    "buildMs": 484.068,
+    "medianGpuSpeedupVsCpu": 3.48,
+    "correctness": "GPU and CPU checksums must match and remain stable across all measured launches."
+  },
+  "results": [
+    {
+      "Mode": "GPU",
+      "Runs": 15,
+      "MedianMs": 702.301,
+      "MeanMs": 714.88,
+      "StdDevMs": 40.502,
+      "MinMs": 662.432,
+      "MaxMs": 801.168,
+      "Checksum": "1948070",
+      "SamplesMs": [
+        788.199,
+        738.499,
+        696.788,
+        690.608,
+        801.168,
+        734.813,
+        662.432,
+        749.215,
+        702.301,
+        684.942,
+        717.71,
+        673.785,
+        702.41,
+        679.797,
+        700.531
+      ]
+    },
+    {
+      "Mode": "CPU",
+      "Runs": 15,
+      "MedianMs": 2447.045,
+      "MeanMs": 2452.647,
+      "StdDevMs": 43.507,
+      "MinMs": 2408.794,
+      "MaxMs": 2575.54,
+      "Checksum": "1948070",
+      "SamplesMs": [
+        2456.737,
+        2502.017,
+        2423.815,
+        2447.045,
+        2452.291,
+        2476.116,
+        2415.255,
+        2575.54,
+        2417.121,
+        2428.202,
+        2450.453,
+        2428.367,
+        2424.385,
+        2408.794,
+        2483.563
+      ]
+    }
+  ]
+}

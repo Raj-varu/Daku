@@ -307,6 +307,8 @@ $report | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 $jsonPath
 [void]$md.AppendLine('')
 [void]$md.AppendLine("Host: $($cpu.Name), $($cpu.NumberOfCores) cores / $($cpu.NumberOfLogicalProcessors) threads, $([math]::Round($computer.TotalPhysicalMemory/1GB,1)) GiB RAM, $($os.Caption) build $($os.BuildNumber).")
 [void]$md.AppendLine('')
+[void]$md.AppendLine('The separate Daku GPU-versus-CPU compute benchmark and its raw data are in [GPU_REPORT.md](GPU_REPORT.md) and [GPU_REPORT.json](GPU_REPORT.json). Run it with `benchmarks/cross-language/run_gpu.ps1` on a host with a supported GPU.')
+[void]$md.AppendLine('')
 [void]$md.AppendLine('## Runtime (wall-clock process time; lower is better)')
 [void]$md.AppendLine('')
 [void]$md.AppendLine('| Workload | Implementation | Median ms | Mean ms | Std dev ms | Min ms | Max ms | Checksum |')

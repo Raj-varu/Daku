@@ -1,0 +1,3 @@
+// Fixed Daku runtime compute workload, used by run_gpu.ps1.
+let checksum = Daku.gpuCompute(2000000);
+print(checksum);

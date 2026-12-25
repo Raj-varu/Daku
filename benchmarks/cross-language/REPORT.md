@@ -4,6 +4,8 @@ Generated: 2026-12-25T13:23:56.6620328+05:30
 
 Host: 11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz, 4 cores / 8 threads, 23.8 GiB RAM, Microsoft Windows 11 Home Single Language build 26300.
 
+The separate Daku GPU-versus-CPU compute benchmark and its raw data are in [GPU_REPORT.md](GPU_REPORT.md) and [GPU_REPORT.json](GPU_REPORT.json). Run it with `benchmarks/cross-language/run_gpu.ps1` on a host with a supported GPU.
+
 ## Runtime (wall-clock process time; lower is better)
 
 | Workload | Implementation | Median ms | Mean ms | Std dev ms | Min ms | Max ms | Checksum |
