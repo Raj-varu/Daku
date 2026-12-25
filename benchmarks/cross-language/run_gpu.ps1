@@ -145,6 +145,6 @@ foreach ($row in $rows) { [void]$markdown.AppendLine("| $($row.Mode) | $($row.Me
 [void]$markdown.AppendLine('| Mode | Measured process times (ms) |')
 [void]$markdown.AppendLine('|---|---|')
 foreach ($row in $rows) { [void]$markdown.AppendLine("| $($row.Mode) | $($row.SamplesMs -join ', ') |") }
-$markdown.ToString() | Set-Content -LiteralPath (Join-Path $suite 'GPU_REPORT.md') -Encoding utf8
+$markdown.ToString().TrimEnd() | Set-Content -LiteralPath (Join-Path $suite 'GPU_REPORT.md') -Encoding utf8
 Write-Host "GPU report: $(Join-Path $suite 'GPU_REPORT.md')"
 Write-Host "GPU raw data: $(Join-Path $suite 'GPU_REPORT.json')"
