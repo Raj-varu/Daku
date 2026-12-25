@@ -1,3 +1,3 @@
 # Report files
 
-Timestamped reports are generated in this folder and ignored by Git. Use the versioned [`../REPORT.md`](../REPORT.md) and [`../REPORT.json`](../REPORT.json) for the published benchmark snapshot.
+Older timestamped reports in this folder are historical CPU-suite snapshots. The current unified CPU, HTTP, and GPU benchmark is published in [`../REPORT.md`](../REPORT.md), [`../REPORT.html`](../REPORT.html), and [`../REPORT.json`](../REPORT.json).

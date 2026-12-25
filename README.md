@@ -5,7 +5,7 @@
 
   **A JavaScript and TypeScript inspired language that compiles to native executables.**
 
-  [Getting started](docs/GETTING_STARTED.md) · [Examples](examples/README.md) · [Benchmarks](benchmarks/cross-language/REPORT.md) · [VS Code extension](vscode-daku)
+  [Getting started](docs/GETTING_STARTED.md) · [Examples](examples/README.md) · [Benchmark report](benchmarks/cross-language/REPORT.md) · [Interactive report](benchmarks/cross-language/REPORT.html) · [VS Code extension](vscode-daku)
 </div>
 
 ---
@@ -52,7 +52,7 @@ The [`examples/`](examples/README.md) directory contains small, focused programs
 
 ## Benchmark snapshot
 
-The checked-in [cross-language report](benchmarks/cross-language/REPORT.md) compares Daku with Node.js, Bun, Rust, Java, and C++ for selected CPU workloads and a small HTTP server test. The separate [GPU report](benchmarks/cross-language/GPU_REPORT.md) compares Daku's GPU mode with its CPU fallback for the current built-in compute workload. On this machine, GPU mode was about 3.4× faster by median whole-process time for that workload; the CPU suite's Daku integer-loop median was 23.4 ms, and its minimal HTTP server handled about 76,000 requests/s. These are local measurements, not universal language rankings. Each report documents its methodology and limits.
+The [benchmark report](benchmarks/cross-language/REPORT.md) puts the CPU, HTTP, and GPU-versus-CPU results together; an [interactive HTML version](benchmarks/cross-language/REPORT.html) adds filters and a GPU comparison chart. On this machine, GPU mode was about 3.5× faster by median whole-process time for Daku's built-in compute workload. The CPU suite's Daku integer-loop median was 23.4 ms, and its minimal HTTP server handled about 76,000 requests/s. These are local measurements, not universal language rankings.
 
 ## Project map
 

@@ -111,40 +111,9 @@ $report = [ordered]@{
     method=[ordered]@{metric='wall-clock whole-process time, including executable startup and (for GPU mode) adapter initialization, shader/pipeline creation, dispatch, synchronization, and readback';warmupProcesses=$Warmups;measuredProcessesPerMode=$Runs;modeConfig='Separate working directories set daku.config to gpu=true or gpu=false';buildMs=[math]::Round($buildClock.Elapsed.TotalMilliseconds,3);medianGpuSpeedupVsCpu=$gpuSpeedup;correctness='GPU and CPU checksums must match and remain stable across all measured launches.'}
     results=$rows
 }
-$json = $report | ConvertTo-Json -Depth 8
-$json | Set-Content -LiteralPath (Join-Path $suite 'GPU_REPORT.json') -Encoding utf8
-
-$markdown = [System.Text.StringBuilder]::new()
-[void]$markdown.AppendLine('# Daku GPU compute benchmark')
-[void]$markdown.AppendLine('')
-[void]$markdown.AppendLine("Generated: $($report.generatedAt)")
-[void]$markdown.AppendLine('')
-[void]$markdown.AppendLine("Host: $($hostCpu.Name), $($hostCpu.NumberOfCores) physical cores / $($hostCpu.NumberOfLogicalProcessors) logical processors, $([math]::Round($hostComputer.TotalPhysicalMemory/1GB,1)) GiB RAM, $($os.Caption) build $($os.BuildNumber). GPU: $gpuName via $gpuBackend.")
-[void]$markdown.AppendLine('')
-[void]$markdown.AppendLine('## Workload and timing')
-[void]$markdown.AppendLine('')
-[void]$markdown.AppendLine('The same prebuilt Daku program calls `Daku.gpuCompute(2000000)` in both modes. It applies 64 sine/cosine iterations per element, then sums the output to an integer checksum. The only difference is `daku.config`: `gpu = "true"` or `gpu = "false"`.')
-[void]$markdown.AppendLine('')
-[void]$markdown.AppendLine("Each timing is whole-process wall time, including startup. GPU times include adapter initialization, shader and pipeline creation, dispatch, synchronization, and readback. The program is launched $Warmups times per mode for warmup, then $Runs times per mode in alternating randomized order. Daku build time for the benchmark source was $([math]::Round($buildClock.Elapsed.TotalMilliseconds,3)) ms and is reported separately.")
-[void]$markdown.AppendLine('')
-[void]$markdown.AppendLine('| Mode | Median ms | Mean ms | Std dev ms | Min ms | Max ms | Runs | Checksum |')
-[void]$markdown.AppendLine('|---|---:|---:|---:|---:|---:|---:|---:|')
-foreach ($row in $rows) { [void]$markdown.AppendLine("| $($row.Mode) | $($row.MedianMs) | $($row.MeanMs) | $($row.StdDevMs) | $($row.MinMs) | $($row.MaxMs) | $($row.Runs) | $($row.Checksum) |") }
-[void]$markdown.AppendLine('')
-[void]$markdown.AppendLine("GPU mode was $gpuSpeedup`x faster than CPU fallback by median whole-process time on this host.")
-[void]$markdown.AppendLine('')
-[void]$markdown.AppendLine('## Interpretation and limits')
-[void]$markdown.AppendLine('')
-[void]$markdown.AppendLine('- GPU and CPU modes produced the same checksum, and the harness verifies equality and stability across every measured launch.')
-[void]$markdown.AppendLine("- This isolates the Daku runtime GPU API. Node.js, Bun, Java, and C++ do not have matching implementations in the existing suite, and the current Daku API runs a built-in kernel rather than arbitrary user-written GPU code. Do not compare this result directly with the suite's CPU workloads.")
-[void]$markdown.AppendLine("- Since each run is a fresh process, the GPU row includes adapter startup and per-call pipeline construction. It describes this API's end-to-end process cost, not steady-state kernel throughput.")
-[void]$markdown.AppendLine('- The harness checks `Daku.gpuInfo()` in forced-on mode before timing, so this run confirms a GPU adapter was active. If no adapter is available, the harness stops instead of labeling CPU fallback as GPU work.')
-[void]$markdown.AppendLine('')
-[void]$markdown.AppendLine('## Samples')
-[void]$markdown.AppendLine('')
-[void]$markdown.AppendLine('| Mode | Measured process times (ms) |')
-[void]$markdown.AppendLine('|---|---|')
-foreach ($row in $rows) { [void]$markdown.AppendLine("| $($row.Mode) | $($row.SamplesMs -join ', ') |") }
-$markdown.ToString().TrimEnd() | Set-Content -LiteralPath (Join-Path $suite 'GPU_REPORT.md') -Encoding utf8
-Write-Host "GPU report: $(Join-Path $suite 'GPU_REPORT.md')"
-Write-Host "GPU raw data: $(Join-Path $suite 'GPU_REPORT.json')"
+$gpuDataPath = Join-Path $build 'gpu-data.json'
+$report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $gpuDataPath -Encoding utf8
+$renderer = Join-Path $suite 'render_report.py'
+$python = (Get-Command python).Source
+& $python $renderer
+if ($LASTEXITCODE -ne 0) { throw 'Failed to render the unified benchmark report.' }

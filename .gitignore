@@ -11,6 +11,7 @@ website/dist/
 **/.daku/
 benchmarks/cross-language/build/
 benchmarks/cross-language/tools/
+benchmarks/cross-language/__pycache__/
 benchmarks/cross-language/http_load.py
 benchmarks/cross-language/reports/report-*.md
 benchmarks/cross-language/reports/report-*.json

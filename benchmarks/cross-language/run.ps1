@@ -7,8 +7,7 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $suite = $PSScriptRoot
 $build = Join-Path $suite 'build'
-$reports = Join-Path $suite 'reports'
-New-Item -ItemType Directory -Force -Path $build,$reports | Out-Null
+New-Item -ItemType Directory -Force -Path $build | Out-Null
 
 $daku = Join-Path $root 'target\release\daku.exe'
 if (-not (Test-Path $daku)) { throw "Daku CLI not found: $daku. Build it with cargo build --release --workspace first." }
@@ -283,7 +282,6 @@ $versions = [ordered]@{
     CppCompiler='MSVC 14.52.37025 /O2 /arch:AVX2'
     Oha=((& $oha --version).Trim())
 }
-$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $report = [ordered]@{
     schema='daku-cross-language-benchmark-v1'
     generatedAt=(Get-Date).ToString('o')
@@ -297,64 +295,8 @@ $report = [ordered]@{
     memory=$memoryRows
     http=[ordered]@{workers=$httpResult.workers;durationSeconds=$httpResult.duration_s;warmupSeconds=$httpResult.warmup_s;repeats=$httpResult.repeats;response=$httpResult.response;results=$httpRows}
 }
-$jsonPath = Join-Path $reports "report-$stamp.json"
-$mdPath = Join-Path $reports "report-$stamp.md"
-$report | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 $jsonPath
-    $md = [System.Text.StringBuilder]::new()
-[void]$md.AppendLine('# Daku Cross-Language Benchmark Report')
-[void]$md.AppendLine('')
-[void]$md.AppendLine("Generated: $($report.generatedAt)")
-[void]$md.AppendLine('')
-[void]$md.AppendLine("Host: $($cpu.Name), $($cpu.NumberOfCores) cores / $($cpu.NumberOfLogicalProcessors) threads, $([math]::Round($computer.TotalPhysicalMemory/1GB,1)) GiB RAM, $($os.Caption) build $($os.BuildNumber).")
-[void]$md.AppendLine('')
-[void]$md.AppendLine('The separate Daku GPU-versus-CPU compute benchmark and its raw data are in [GPU_REPORT.md](GPU_REPORT.md) and [GPU_REPORT.json](GPU_REPORT.json). Run it with `benchmarks/cross-language/run_gpu.ps1` on a host with a supported GPU.')
-[void]$md.AppendLine('')
-[void]$md.AppendLine('## Runtime (wall-clock process time; lower is better)')
-[void]$md.AppendLine('')
-[void]$md.AppendLine('| Workload | Implementation | Median ms | Mean ms | Std dev ms | Min ms | Max ms | Checksum |')
-[void]$md.AppendLine('|---|---|---:|---:|---:|---:|---:|---:|')
-foreach ($row in $runtimeRows) { [void]$md.AppendLine("| $($row.Workload) | $($row.Implementation) | $($row.MedianMs) | $($row.MeanMs) | $($row.StdDevMs) | $($row.MinMs) | $($row.MaxMs) | $($row.Checksum) |") }
-[void]$md.AppendLine('')
-[void]$md.AppendLine('## Fresh-process startup (after warmups)')
-[void]$md.AppendLine('')
-[void]$md.AppendLine('| Implementation | Median ms | p10 ms | p90 ms | Runs |')
-[void]$md.AppendLine('|---|---:|---:|---:|---:|')
-foreach ($row in $startupRows) { [void]$md.AppendLine("| $($row.Implementation) | $($row.MedianMs) | $($row.P10Ms) | $($row.P90Ms) | $($row.Runs) |") }
-[void]$md.AppendLine('')
-[void]$md.AppendLine('## Peak working set')
-[void]$md.AppendLine('')
-[void]$md.AppendLine('| Workload | Implementation | Median peak MiB | Runs |')
-[void]$md.AppendLine('|---|---|---:|---:|')
-foreach ($row in $memoryRows) { [void]$md.AppendLine("| $($row.Workload) | $($row.Implementation) | $($row.MedianPeakWorkingSetMiB) | $($row.Runs) |") }
-[void]$md.AppendLine('')
-[void]$md.AppendLine('## HTTP static response throughput and latency')
-[void]$md.AppendLine('')
-[void]$md.AppendLine("GET `/plaintext` returning `Hello, World!`; oha $(& $oha --version), 64 persistent connections, 4 oha worker threads, 1 s warmup, three 4 s runs. Higher requests/s and lower latency are better.")
-[void]$md.AppendLine('')
-[void]$md.AppendLine('| Implementation | Median req/s | Median p50 ms | Median p95 ms | Median p99 ms | Requests | Errors |')
-[void]$md.AppendLine('|---|---:|---:|---:|---:|---:|---:|')
-foreach ($row in $httpRows) { [void]$md.AppendLine("| $($row.implementation) | $([math]::Round($row.rps_median,1)) | $([math]::Round($row.p50_median_ms,3)) | $([math]::Round($row.p95_median_ms,3)) | $([math]::Round($row.p99_median_ms,3)) | $($row.requests) | $($row.errors) |") }
-[void]$md.AppendLine('')
-[void]$md.AppendLine('## Compile/build wall time')
-[void]$md.AppendLine('')
-[void]$md.AppendLine('| Language | Workload/source | Build ms |')
-[void]$md.AppendLine('|---|---|---:|')
-foreach ($row in $buildMeasures) { [void]$md.AppendLine("| $($row.Language) | $($row.Workload) | $([math]::Round($row.Milliseconds,3)) |") }
-[void]$md.AppendLine('')
-[void]$md.AppendLine('Node.js and Bun parse/JIT the JavaScript program at runtime, so a standalone ahead-of-time build time does not apply. Daku build time is per workload source; Rust, Java, and C++ compile one source containing all workloads. These build times are useful local measurements but are not directly comparable because source size and compiler pipelines differ.')
-[void]$md.AppendLine('')
-[void]$md.AppendLine('## Interpretation and limitations')
-[void]$md.AppendLine('')
-[void]$md.AppendLine('- Runtime rows include process launch and the full benchmark payload. They are not a pure in-process nanosecond/op measurement.')
-[void]$md.AppendLine("- Each sample starts a fresh process. $Warmups warm-up launches per workload are discarded; $Runs measured launch orders are randomized. The process payload is one large batch; Node/Bun/HotSpot can optimize hot code within it.")
-[void]$md.AppendLine('- Daku timers are not used; checksums are exact and output is outside the measured loop. This avoids Date.now() resolution bias and per-iteration stdout costs.')
-[void]$md.AppendLine('- Array/Object representation choices differ across languages. Java uses ArrayList<Long> for a growable collection and a class instance for properties; Rust/C++ use Vec/vector and structs; JS/Daku use dynamic arrays/objects. This is an implementation comparison, not an apples-to-apples data-layout comparison.')
-[void]$md.AppendLine('- Peak working set is sampled separately at approximately 1 ms while each process runs; very brief peaks can still be missed.')
-[void]$md.AppendLine('- HTTP tests compare one minimal static server per runtime; they are not full framework or TechEmpower results. Windows localhost networking and the common oha client are part of this measurement.')
-[void]$md.AppendLine('- This run does not cover filesystem, database, GC pause distributions, or multi-machine results.')
-[void]$md.AppendLine('- For stable public claims, repeat on a second machine and compare across several days. Report both unweighted workload results and the exact workload/version metadata.')
-$md | Set-Content -Encoding utf8 $mdPath
-Copy-Item -LiteralPath $mdPath -Destination (Join-Path $suite 'REPORT.md') -Force
-Copy-Item -LiteralPath $jsonPath -Destination (Join-Path $suite 'REPORT.json') -Force
-Write-Host "Markdown report: $mdPath"
-Write-Host "Raw JSON report: $jsonPath"
+$cpuDataPath = Join-Path $build 'cpu-data.json'
+$report | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 $cpuDataPath
+$renderer = Join-Path $suite 'render_report.py'
+& $python $renderer
+if ($LASTEXITCODE -ne 0) { throw 'Failed to render the unified benchmark report.' }

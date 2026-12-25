@@ -1,6 +1,8 @@
 {
-  "schema": "daku-cross-language-benchmark-v1",
-  "generatedAt": "2026-12-25T13:23:56.6620328+05:30",
+  "schema": "daku-benchmark-report-v2",
+  "generatedAt": "2026-12-25T14:21:14+05:30",
+  "cpuGeneratedAt": "2026-12-25T13:23:56.6620328+05:30",
+  "gpuGeneratedAt": "2026-12-25T14:10:35.7443909+05:30",
   "host": {
     "Computer": "82K1",
     "CPU": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
@@ -11,6 +13,16 @@
     "OSVersion": "10.0.26300",
     "OSBuild": "26300"
   },
+  "gpuHost": {
+    "CPU": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+    "PhysicalCores": 4,
+    "LogicalProcessors": 8,
+    "RAM_GiB": 23.8,
+    "OS": "Microsoft Windows 11 Home Single Language",
+    "OSBuild": "26300",
+    "GPU": "NVIDIA GeForce GTX 1650",
+    "GPUBackend": "Vulkan"
+  },
   "tools": {
     "Daku": "daku 0.1.0",
     "Node": "v24.21.0",
@@ -20,735 +32,843 @@
     "CppCompiler": "MSVC 14.52.37025 /O2 /arch:AVX2",
     "Oha": "oha 1.17.0"
   },
-  "method": {
-    "RuntimeRuns": 15,
-    "WarmupProcesses": 2,
-    "MemoryRuns": 5,
-    "StartupRuns": 15,
-    "RuntimeMetric": "wall-clock whole-process execution; includes launch; one benchmark payload per process",
-    "MemoryMetric": "Windows peak process working set counter, sampled during process lifetime at approximately 1 ms",
-    "RustFlags": "-C opt-level=3 -C target-cpu=native -C lto=fat -C codegen-units=1",
-    "CppFlags": "/O2 /std:c++20 /arch:AVX2",
-    "Java": "OpenJDK 17 default HotSpot",
-    "Correctness": "fixed expected checksums checked before and during timing"
+  "cpu": {
+    "schema": "daku-cross-language-benchmark-v1",
+    "generatedAt": "2026-12-25T13:23:56.6620328+05:30",
+    "host": {
+      "Computer": "82K1",
+      "CPU": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+      "PhysicalCores": 4,
+      "LogicalProcessors": 8,
+      "RAM_GiB": 23.8,
+      "OS": "Microsoft Windows 11 Home Single Language",
+      "OSVersion": "10.0.26300",
+      "OSBuild": "26300"
+    },
+    "tools": {
+      "Daku": "daku 0.1.0",
+      "Node": "v24.21.0",
+      "Bun": "1.5.0",
+      "Rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "Java": "openjdk version \"17.0.21.1\" 2026-11-17 LTS",
+      "CppCompiler": "MSVC 14.52.37025 /O2 /arch:AVX2",
+      "Oha": "oha 1.17.0"
+    },
+    "method": {
+      "RuntimeRuns": 15,
+      "WarmupProcesses": 2,
+      "MemoryRuns": 5,
+      "StartupRuns": 15,
+      "RuntimeMetric": "wall-clock whole-process execution; includes launch; one benchmark payload per process",
+      "MemoryMetric": "Windows peak process working set counter, sampled during process lifetime at approximately 1 ms",
+      "RustFlags": "-C opt-level=3 -C target-cpu=native -C lto=fat -C codegen-units=1",
+      "CppFlags": "/O2 /std:c++20 /arch:AVX2",
+      "Java": "OpenJDK 17 default HotSpot",
+      "Correctness": "fixed expected checksums checked before and during timing"
+    },
+    "workloads": [
+      "numeric",
+      "calls",
+      "array",
+      "object",
+      "hof"
+    ],
+    "compileTimes": [
+      {
+        "Language": "Daku",
+        "Workload": "numeric",
+        "Milliseconds": 428.8563
+      },
+      {
+        "Language": "Daku",
+        "Workload": "calls",
+        "Milliseconds": 427.3719
+      },
+      {
+        "Language": "Daku",
+        "Workload": "array",
+        "Milliseconds": 493.9295
+      },
+      {
+        "Language": "Daku",
+        "Workload": "object",
+        "Milliseconds": 468.8112
+      },
+      {
+        "Language": "Daku",
+        "Workload": "hof",
+        "Milliseconds": 506.313
+      },
+      {
+        "Language": "Daku",
+        "Workload": "startup",
+        "Milliseconds": 467.2921
+      },
+      {
+        "Language": "Daku",
+        "Workload": "HTTP server",
+        "Milliseconds": 435.1158
+      },
+      {
+        "Language": "Rust",
+        "Workload": "HTTP server",
+        "Milliseconds": 1830.7002
+      },
+      {
+        "Language": "C++/MSVC",
+        "Workload": "HTTP server",
+        "Milliseconds": 3739.1112
+      },
+      {
+        "Language": "Rust",
+        "Workload": "all (single source)",
+        "Milliseconds": 1541.4403
+      },
+      {
+        "Language": "C++/MSVC",
+        "Workload": "all (single source)",
+        "Milliseconds": 3757.0921
+      },
+      {
+        "Language": "Java/HotSpot",
+        "Workload": "all (single source)",
+        "Milliseconds": 671.3765
+      }
+    ],
+    "runtime": [
+      {
+        "Workload": "numeric",
+        "Implementation": "Daku",
+        "MedianMs": 23.429,
+        "MeanMs": 24.434,
+        "StdDevMs": 3.839,
+        "MinMs": 21.699,
+        "MaxMs": 37.449,
+        "Runs": 15,
+        "Checksum": "1249999975000000"
+      },
+      {
+        "Workload": "numeric",
+        "Implementation": "Node.js/V8",
+        "MedianMs": 113.367,
+        "MeanMs": 117.699,
+        "StdDevMs": 11.843,
+        "MinMs": 106.87,
+        "MaxMs": 150.314,
+        "Runs": 15,
+        "Checksum": "1249999975000000"
+      },
+      {
+        "Workload": "numeric",
+        "Implementation": "Bun/JSC",
+        "MedianMs": 73.518,
+        "MeanMs": 75.489,
+        "StdDevMs": 4.046,
+        "MinMs": 71.107,
+        "MaxMs": 83.802,
+        "Runs": 15,
+        "Checksum": "1249999975000000"
+      },
+      {
+        "Workload": "numeric",
+        "Implementation": "Rust",
+        "MedianMs": 11.78,
+        "MeanMs": 12.521,
+        "StdDevMs": 1.7,
+        "MinMs": 10.3,
+        "MaxMs": 16.045,
+        "Runs": 15,
+        "Checksum": "1249999975000000"
+      },
+      {
+        "Workload": "numeric",
+        "Implementation": "Java/HotSpot",
+        "MedianMs": 119.423,
+        "MeanMs": 120.889,
+        "StdDevMs": 12.876,
+        "MinMs": 102.917,
+        "MaxMs": 149.855,
+        "Runs": 15,
+        "Checksum": "1249999975000000"
+      },
+      {
+        "Workload": "numeric",
+        "Implementation": "C++/MSVC",
+        "MedianMs": 23.996,
+        "MeanMs": 25.055,
+        "StdDevMs": 2.879,
+        "MinMs": 21.912,
+        "MaxMs": 32.723,
+        "Runs": 15,
+        "Checksum": "1249999975000000"
+      },
+      {
+        "Workload": "calls",
+        "Implementation": "Daku",
+        "MedianMs": 22.118,
+        "MeanMs": 22.518,
+        "StdDevMs": 1.471,
+        "MinMs": 21.584,
+        "MaxMs": 27.574,
+        "Runs": 15,
+        "Checksum": "149999995000000"
+      },
+      {
+        "Workload": "calls",
+        "Implementation": "Node.js/V8",
+        "MedianMs": 72.984,
+        "MeanMs": 74.151,
+        "StdDevMs": 4.068,
+        "MinMs": 70.127,
+        "MaxMs": 87.371,
+        "Runs": 15,
+        "Checksum": "149999995000000"
+      },
+      {
+        "Workload": "calls",
+        "Implementation": "Bun/JSC",
+        "MedianMs": 40.238,
+        "MeanMs": 41.504,
+        "StdDevMs": 4.353,
+        "MinMs": 38.215,
+        "MaxMs": 55.452,
+        "Runs": 15,
+        "Checksum": "149999995000000"
+      },
+      {
+        "Workload": "calls",
+        "Implementation": "Rust",
+        "MedianMs": 11.024,
+        "MeanMs": 11.366,
+        "StdDevMs": 1.06,
+        "MinMs": 10.703,
+        "MaxMs": 14.973,
+        "Runs": 15,
+        "Checksum": "149999995000000"
+      },
+      {
+        "Workload": "calls",
+        "Implementation": "Java/HotSpot",
+        "MedianMs": 109.734,
+        "MeanMs": 111.008,
+        "StdDevMs": 9.425,
+        "MinMs": 99.175,
+        "MaxMs": 136.127,
+        "Runs": 15,
+        "Checksum": "149999995000000"
+      },
+      {
+        "Workload": "calls",
+        "Implementation": "C++/MSVC",
+        "MedianMs": 12.851,
+        "MeanMs": 13.471,
+        "StdDevMs": 2.738,
+        "MinMs": 12.107,
+        "MaxMs": 23.288,
+        "Runs": 15,
+        "Checksum": "149999995000000"
+      },
+      {
+        "Workload": "array",
+        "Implementation": "Daku",
+        "MedianMs": 14.076,
+        "MeanMs": 14.863,
+        "StdDevMs": 2.678,
+        "MinMs": 12.637,
+        "MaxMs": 23.442,
+        "Runs": 15,
+        "Checksum": "499999500000"
+      },
+      {
+        "Workload": "array",
+        "Implementation": "Node.js/V8",
+        "MedianMs": 82.378,
+        "MeanMs": 84.885,
+        "StdDevMs": 7.719,
+        "MinMs": 75.512,
+        "MaxMs": 101.158,
+        "Runs": 15,
+        "Checksum": "499999500000"
+      },
+      {
+        "Workload": "array",
+        "Implementation": "Bun/JSC",
+        "MedianMs": 39.509,
+        "MeanMs": 39.675,
+        "StdDevMs": 2.536,
+        "MinMs": 35.814,
+        "MaxMs": 44.955,
+        "Runs": 15,
+        "Checksum": "499999500000"
+      },
+      {
+        "Workload": "array",
+        "Implementation": "Rust",
+        "MedianMs": 17.894,
+        "MeanMs": 18.022,
+        "StdDevMs": 1.499,
+        "MinMs": 16.383,
+        "MaxMs": 21.762,
+        "Runs": 15,
+        "Checksum": "499999500000"
+      },
+      {
+        "Workload": "array",
+        "Implementation": "Java/HotSpot",
+        "MedianMs": 134.995,
+        "MeanMs": 137.456,
+        "StdDevMs": 16.723,
+        "MinMs": 118.789,
+        "MaxMs": 190.092,
+        "Runs": 15,
+        "Checksum": "499999500000"
+      },
+      {
+        "Workload": "array",
+        "Implementation": "C++/MSVC",
+        "MedianMs": 15.224,
+        "MeanMs": 15.841,
+        "StdDevMs": 1.948,
+        "MinMs": 13.889,
+        "MaxMs": 21.57,
+        "Runs": 15,
+        "Checksum": "499999500000"
+      },
+      {
+        "Workload": "object",
+        "Implementation": "Daku",
+        "MedianMs": 13.818,
+        "MeanMs": 14.054,
+        "StdDevMs": 0.76,
+        "MinMs": 13.207,
+        "MaxMs": 15.91,
+        "Runs": 15,
+        "Checksum": "12500032500000"
+      },
+      {
+        "Workload": "object",
+        "Implementation": "Node.js/V8",
+        "MedianMs": 66.973,
+        "MeanMs": 67.746,
+        "StdDevMs": 2.715,
+        "MinMs": 64.401,
+        "MaxMs": 73.609,
+        "Runs": 15,
+        "Checksum": "12500032500000"
+      },
+      {
+        "Workload": "object",
+        "Implementation": "Bun/JSC",
+        "MedianMs": 32.014,
+        "MeanMs": 32.273,
+        "StdDevMs": 1.195,
+        "MinMs": 30.908,
+        "MaxMs": 35.706,
+        "Runs": 15,
+        "Checksum": "12500032500000"
+      },
+      {
+        "Workload": "object",
+        "Implementation": "Rust",
+        "MedianMs": 10.874,
+        "MeanMs": 11.22,
+        "StdDevMs": 0.815,
+        "MinMs": 10.477,
+        "MaxMs": 13.024,
+        "Runs": 15,
+        "Checksum": "12500032500000"
+      },
+      {
+        "Workload": "object",
+        "Implementation": "Java/HotSpot",
+        "MedianMs": 98.583,
+        "MeanMs": 99.122,
+        "StdDevMs": 5.141,
+        "MinMs": 90.884,
+        "MaxMs": 107.053,
+        "Runs": 15,
+        "Checksum": "12500032500000"
+      },
+      {
+        "Workload": "object",
+        "Implementation": "C++/MSVC",
+        "MedianMs": 11.496,
+        "MeanMs": 11.471,
+        "StdDevMs": 0.362,
+        "MinMs": 10.903,
+        "MaxMs": 11.99,
+        "Runs": 15,
+        "Checksum": "12500032500000"
+      },
+      {
+        "Workload": "hof",
+        "Implementation": "Daku",
+        "MedianMs": 13.197,
+        "MeanMs": 13.199,
+        "StdDevMs": 0.788,
+        "MinMs": 12.166,
+        "MaxMs": 15.479,
+        "Runs": 15,
+        "Checksum": "187499250000"
+      },
+      {
+        "Workload": "hof",
+        "Implementation": "Node.js/V8",
+        "MedianMs": 84.072,
+        "MeanMs": 88.294,
+        "StdDevMs": 12.817,
+        "MinMs": 78.635,
+        "MaxMs": 128.551,
+        "Runs": 15,
+        "Checksum": "187499250000"
+      },
+      {
+        "Workload": "hof",
+        "Implementation": "Bun/JSC",
+        "MedianMs": 38.902,
+        "MeanMs": 39.79,
+        "StdDevMs": 2.216,
+        "MinMs": 37.69,
+        "MaxMs": 44.814,
+        "Runs": 15,
+        "Checksum": "187499250000"
+      },
+      {
+        "Workload": "hof",
+        "Implementation": "Rust",
+        "MedianMs": 13.988,
+        "MeanMs": 14.193,
+        "StdDevMs": 0.808,
+        "MinMs": 13.348,
+        "MaxMs": 16.299,
+        "Runs": 15,
+        "Checksum": "187499250000"
+      },
+      {
+        "Workload": "hof",
+        "Implementation": "Java/HotSpot",
+        "MedianMs": 140.236,
+        "MeanMs": 148.958,
+        "StdDevMs": 22.177,
+        "MinMs": 130.12,
+        "MaxMs": 210.373,
+        "Runs": 15,
+        "Checksum": "187499250000"
+      },
+      {
+        "Workload": "hof",
+        "Implementation": "C++/MSVC",
+        "MedianMs": 20.768,
+        "MeanMs": 21.123,
+        "StdDevMs": 1.412,
+        "MinMs": 19.864,
+        "MaxMs": 24.859,
+        "Runs": 15,
+        "Checksum": "187499250000"
+      }
+    ],
+    "startup": [
+      {
+        "Implementation": "Rust",
+        "MedianMs": 13.176,
+        "P10Ms": 11.82,
+        "P90Ms": 33.621,
+        "Runs": 15
+      },
+      {
+        "Implementation": "C++/MSVC",
+        "MedianMs": 39.944,
+        "P10Ms": 17.742,
+        "P90Ms": 269.91,
+        "Runs": 15
+      },
+      {
+        "Implementation": "Node.js/V8",
+        "MedianMs": 74.839,
+        "P10Ms": 69.07,
+        "P90Ms": 83.962,
+        "Runs": 15
+      },
+      {
+        "Implementation": "Java/HotSpot",
+        "MedianMs": 107.048,
+        "P10Ms": 92.377,
+        "P90Ms": 125.65,
+        "Runs": 15
+      },
+      {
+        "Implementation": "Bun/JSC",
+        "MedianMs": 26.519,
+        "P10Ms": 23.892,
+        "P90Ms": 51.334,
+        "Runs": 15
+      },
+      {
+        "Implementation": "Daku AOT",
+        "MedianMs": 14.06,
+        "P10Ms": 12.404,
+        "P90Ms": 23.27,
+        "Runs": 15
+      }
+    ],
+    "memory": [
+      {
+        "Workload": "numeric",
+        "Implementation": "Daku",
+        "MedianPeakWorkingSetMiB": 4.2,
+        "Runs": 5
+      },
+      {
+        "Workload": "numeric",
+        "Implementation": "Node.js/V8",
+        "MedianPeakWorkingSetMiB": 40.27,
+        "Runs": 5
+      },
+      {
+        "Workload": "numeric",
+        "Implementation": "Bun/JSC",
+        "MedianPeakWorkingSetMiB": 15.2,
+        "Runs": 5
+      },
+      {
+        "Workload": "numeric",
+        "Implementation": "Rust",
+        "MedianPeakWorkingSetMiB": 4.01,
+        "Runs": 5
+      },
+      {
+        "Workload": "numeric",
+        "Implementation": "Java/HotSpot",
+        "MedianPeakWorkingSetMiB": 39.38,
+        "Runs": 5
+      },
+      {
+        "Workload": "numeric",
+        "Implementation": "C++/MSVC",
+        "MedianPeakWorkingSetMiB": 3.95,
+        "Runs": 5
+      },
+      {
+        "Workload": "calls",
+        "Implementation": "Daku",
+        "MedianPeakWorkingSetMiB": 4.19,
+        "Runs": 5
+      },
+      {
+        "Workload": "calls",
+        "Implementation": "Node.js/V8",
+        "MedianPeakWorkingSetMiB": 38.46,
+        "Runs": 5
+      },
+      {
+        "Workload": "calls",
+        "Implementation": "Bun/JSC",
+        "MedianPeakWorkingSetMiB": 16.22,
+        "Runs": 5
+      },
+      {
+        "Workload": "calls",
+        "Implementation": "Rust",
+        "MedianPeakWorkingSetMiB": 4.05,
+        "Runs": 5
+      },
+      {
+        "Workload": "calls",
+        "Implementation": "Java/HotSpot",
+        "MedianPeakWorkingSetMiB": 39.41,
+        "Runs": 5
+      },
+      {
+        "Workload": "calls",
+        "Implementation": "C++/MSVC",
+        "MedianPeakWorkingSetMiB": 3.95,
+        "Runs": 5
+      },
+      {
+        "Workload": "array",
+        "Implementation": "Daku",
+        "MedianPeakWorkingSetMiB": 12.06,
+        "Runs": 5
+      },
+      {
+        "Workload": "array",
+        "Implementation": "Node.js/V8",
+        "MedianPeakWorkingSetMiB": 70.76,
+        "Runs": 5
+      },
+      {
+        "Workload": "array",
+        "Implementation": "Bun/JSC",
+        "MedianPeakWorkingSetMiB": 36.43,
+        "Runs": 5
+      },
+      {
+        "Workload": "array",
+        "Implementation": "Rust",
+        "MedianPeakWorkingSetMiB": 13.2,
+        "Runs": 5
+      },
+      {
+        "Workload": "array",
+        "Implementation": "Java/HotSpot",
+        "MedianPeakWorkingSetMiB": 82.84,
+        "Runs": 5
+      },
+      {
+        "Workload": "array",
+        "Implementation": "C++/MSVC",
+        "MedianPeakWorkingSetMiB": 11.58,
+        "Runs": 5
+      },
+      {
+        "Workload": "object",
+        "Implementation": "Daku",
+        "MedianPeakWorkingSetMiB": 4.2,
+        "Runs": 5
+      },
+      {
+        "Workload": "object",
+        "Implementation": "Node.js/V8",
+        "MedianPeakWorkingSetMiB": 40.05,
+        "Runs": 5
+      },
+      {
+        "Workload": "object",
+        "Implementation": "Bun/JSC",
+        "MedianPeakWorkingSetMiB": 16.59,
+        "Runs": 5
+      },
+      {
+        "Workload": "object",
+        "Implementation": "Rust",
+        "MedianPeakWorkingSetMiB": 3.9,
+        "Runs": 5
+      },
+      {
+        "Workload": "object",
+        "Implementation": "Java/HotSpot",
+        "MedianPeakWorkingSetMiB": 39.3,
+        "Runs": 5
+      },
+      {
+        "Workload": "object",
+        "Implementation": "C++/MSVC",
+        "MedianPeakWorkingSetMiB": 3.95,
+        "Runs": 5
+      },
+      {
+        "Workload": "hof",
+        "Implementation": "Daku",
+        "MedianPeakWorkingSetMiB": 8.24,
+        "Runs": 5
+      },
+      {
+        "Workload": "hof",
+        "Implementation": "Node.js/V8",
+        "MedianPeakWorkingSetMiB": 63.49,
+        "Runs": 5
+      },
+      {
+        "Workload": "hof",
+        "Implementation": "Bun/JSC",
+        "MedianPeakWorkingSetMiB": 34.26,
+        "Runs": 5
+      },
+      {
+        "Workload": "hof",
+        "Implementation": "Rust",
+        "MedianPeakWorkingSetMiB": 11.84,
+        "Runs": 5
+      },
+      {
+        "Workload": "hof",
+        "Implementation": "Java/HotSpot",
+        "MedianPeakWorkingSetMiB": 88.96,
+        "Runs": 5
+      },
+      {
+        "Workload": "hof",
+        "Implementation": "C++/MSVC",
+        "MedianPeakWorkingSetMiB": 12.26,
+        "Runs": 5
+      }
+    ],
+    "http": {
+      "workers": 64,
+      "durationSeconds": 4,
+      "warmupSeconds": 1,
+      "repeats": 3,
+      "response": "Hello, World!",
+      "results": [
+        {
+          "implementation": "Daku AOT",
+          "rps_median": 75996.6494734281,
+          "rps_runs": [
+            41331.2505010023,
+            75996.6494734281,
+            91970.26959214358
+          ],
+          "p50_median_ms": 0.802,
+          "p95_median_ms": 1.144,
+          "p99_median_ms": 1.455,
+          "requests": 841417,
+          "errors": 0
+        },
+        {
+          "implementation": "Node.js/V8",
+          "rps_median": 26231.42246192085,
+          "rps_runs": [
+            24781.800306440546,
+            26231.42246192085,
+            27333.169727937035
+          ],
+          "p50_median_ms": 2.233,
+          "p95_median_ms": 3.664,
+          "p99_median_ms": 4.577,
+          "requests": 314544,
+          "errors": 0
+        },
+        {
+          "implementation": "Bun/JSC",
+          "rps_median": 44339.767913484015,
+          "rps_runs": [
+            24562.963336767443,
+            44339.767913484015,
+            46608.4072378795
+          ],
+          "p50_median_ms": 1.291,
+          "p95_median_ms": 1.996,
+          "p99_median_ms": 2.598,
+          "requests": 465189,
+          "errors": 0
+        },
+        {
+          "implementation": "Rust",
+          "rps_median": 79910.6835899158,
+          "rps_runs": [
+            47269.8061339911,
+            87632.62728111149,
+            79910.6835899158
+          ],
+          "p50_median_ms": 0.751,
+          "p95_median_ms": 1.106,
+          "p99_median_ms": 1.544,
+          "requests": 862693,
+          "errors": 0
+        },
+        {
+          "implementation": "Java/HotSpot",
+          "rps_median": 44482.52315569506,
+          "rps_runs": [
+            18732.690649166252,
+            44482.52315569506,
+            54510.09561254544
+          ],
+          "p50_median_ms": 1.282,
+          "p95_median_ms": 2.555,
+          "p99_median_ms": 3.73,
+          "requests": 472292,
+          "errors": 0
+        },
+        {
+          "implementation": "C++/MSVC",
+          "rps_median": 81417.46494689552,
+          "rps_runs": [
+            81417.46494689552,
+            82166.04942747728,
+            80475.44026967644
+          ],
+          "p50_median_ms": 0.719,
+          "p95_median_ms": 1.097,
+          "p99_median_ms": 1.784,
+          "requests": 980557,
+          "errors": 0
+        }
+      ]
+    }
   },
-  "workloads": [
-    "numeric",
-    "calls",
-    "array",
-    "object",
-    "hof"
-  ],
-  "compileTimes": [
-    {
-      "Language": "Daku",
-      "Workload": "numeric",
-      "Milliseconds": 428.8563
+  "gpu": {
+    "schema": "daku-gpu-benchmark-v1",
+    "generatedAt": "2026-12-25T14:10:35.7443909+05:30",
+    "host": {
+      "CPU": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+      "PhysicalCores": 4,
+      "LogicalProcessors": 8,
+      "RAM_GiB": 23.8,
+      "OS": "Microsoft Windows 11 Home Single Language",
+      "OSBuild": "26300",
+      "GPU": "NVIDIA GeForce GTX 1650",
+      "GPUBackend": "Vulkan"
+    },
+    "workload": {
+      "name": "Daku fixed compute kernel",
+      "elements": 2000000,
+      "iterationsPerElement": 64,
+      "description": "For each element, initialize x=i*0.001, perform x=sin(x)*cos(x)+0.5 64 times, then sum all output values and return the integer checksum."
+    },
+    "method": {
+      "metric": "wall-clock whole-process time, including executable startup and (for GPU mode) adapter initialization, shader/pipeline creation, dispatch, synchronization, and readback",
+      "warmupProcesses": 3,
+      "measuredProcessesPerMode": 15,
+      "modeConfig": "Separate working directories set daku.config to gpu=true or gpu=false",
+      "buildMs": 484.068,
+      "medianGpuSpeedupVsCpu": 3.48,
+      "correctness": "GPU and CPU checksums must match and remain stable across all measured launches."
     },
-    {
-      "Language": "Daku",
-      "Workload": "calls",
-      "Milliseconds": 427.3719
-    },
-    {
-      "Language": "Daku",
-      "Workload": "array",
-      "Milliseconds": 493.9295
-    },
-    {
-      "Language": "Daku",
-      "Workload": "object",
-      "Milliseconds": 468.8112
-    },
-    {
-      "Language": "Daku",
-      "Workload": "hof",
-      "Milliseconds": 506.313
-    },
-    {
-      "Language": "Daku",
-      "Workload": "startup",
-      "Milliseconds": 467.2921
-    },
-    {
-      "Language": "Daku",
-      "Workload": "HTTP server",
-      "Milliseconds": 435.1158
-    },
-    {
-      "Language": "Rust",
-      "Workload": "HTTP server",
-      "Milliseconds": 1830.7002
-    },
-    {
-      "Language": "C++/MSVC",
-      "Workload": "HTTP server",
-      "Milliseconds": 3739.1112
-    },
-    {
-      "Language": "Rust",
-      "Workload": "all (single source)",
-      "Milliseconds": 1541.4403
-    },
-    {
-      "Language": "C++/MSVC",
-      "Workload": "all (single source)",
-      "Milliseconds": 3757.0921
-    },
-    {
-      "Language": "Java/HotSpot",
-      "Workload": "all (single source)",
-      "Milliseconds": 671.3765
-    }
-  ],
-  "runtime": [
-    {
-      "Workload": "numeric",
-      "Implementation": "Daku",
-      "MedianMs": 23.429,
-      "MeanMs": 24.434,
-      "StdDevMs": 3.839,
-      "MinMs": 21.699,
-      "MaxMs": 37.449,
-      "Runs": 15,
-      "Checksum": "1249999975000000"
-    },
-    {
-      "Workload": "numeric",
-      "Implementation": "Node.js/V8",
-      "MedianMs": 113.367,
-      "MeanMs": 117.699,
-      "StdDevMs": 11.843,
-      "MinMs": 106.87,
-      "MaxMs": 150.314,
-      "Runs": 15,
-      "Checksum": "1249999975000000"
-    },
-    {
-      "Workload": "numeric",
-      "Implementation": "Bun/JSC",
-      "MedianMs": 73.518,
-      "MeanMs": 75.489,
-      "StdDevMs": 4.046,
-      "MinMs": 71.107,
-      "MaxMs": 83.802,
-      "Runs": 15,
-      "Checksum": "1249999975000000"
-    },
-    {
-      "Workload": "numeric",
-      "Implementation": "Rust",
-      "MedianMs": 11.78,
-      "MeanMs": 12.521,
-      "StdDevMs": 1.7,
-      "MinMs": 10.3,
-      "MaxMs": 16.045,
-      "Runs": 15,
-      "Checksum": "1249999975000000"
-    },
-    {
-      "Workload": "numeric",
-      "Implementation": "Java/HotSpot",
-      "MedianMs": 119.423,
-      "MeanMs": 120.889,
-      "StdDevMs": 12.876,
-      "MinMs": 102.917,
-      "MaxMs": 149.855,
-      "Runs": 15,
-      "Checksum": "1249999975000000"
-    },
-    {
-      "Workload": "numeric",
-      "Implementation": "C++/MSVC",
-      "MedianMs": 23.996,
-      "MeanMs": 25.055,
-      "StdDevMs": 2.879,
-      "MinMs": 21.912,
-      "MaxMs": 32.723,
-      "Runs": 15,
-      "Checksum": "1249999975000000"
-    },
-    {
-      "Workload": "calls",
-      "Implementation": "Daku",
-      "MedianMs": 22.118,
-      "MeanMs": 22.518,
-      "StdDevMs": 1.471,
-      "MinMs": 21.584,
-      "MaxMs": 27.574,
-      "Runs": 15,
-      "Checksum": "149999995000000"
-    },
-    {
-      "Workload": "calls",
-      "Implementation": "Node.js/V8",
-      "MedianMs": 72.984,
-      "MeanMs": 74.151,
-      "StdDevMs": 4.068,
-      "MinMs": 70.127,
-      "MaxMs": 87.371,
-      "Runs": 15,
-      "Checksum": "149999995000000"
-    },
-    {
-      "Workload": "calls",
-      "Implementation": "Bun/JSC",
-      "MedianMs": 40.238,
-      "MeanMs": 41.504,
-      "StdDevMs": 4.353,
-      "MinMs": 38.215,
-      "MaxMs": 55.452,
-      "Runs": 15,
-      "Checksum": "149999995000000"
-    },
-    {
-      "Workload": "calls",
-      "Implementation": "Rust",
-      "MedianMs": 11.024,
-      "MeanMs": 11.366,
-      "StdDevMs": 1.06,
-      "MinMs": 10.703,
-      "MaxMs": 14.973,
-      "Runs": 15,
-      "Checksum": "149999995000000"
-    },
-    {
-      "Workload": "calls",
-      "Implementation": "Java/HotSpot",
-      "MedianMs": 109.734,
-      "MeanMs": 111.008,
-      "StdDevMs": 9.425,
-      "MinMs": 99.175,
-      "MaxMs": 136.127,
-      "Runs": 15,
-      "Checksum": "149999995000000"
-    },
-    {
-      "Workload": "calls",
-      "Implementation": "C++/MSVC",
-      "MedianMs": 12.851,
-      "MeanMs": 13.471,
-      "StdDevMs": 2.738,
-      "MinMs": 12.107,
-      "MaxMs": 23.288,
-      "Runs": 15,
-      "Checksum": "149999995000000"
-    },
-    {
-      "Workload": "array",
-      "Implementation": "Daku",
-      "MedianMs": 14.076,
-      "MeanMs": 14.863,
-      "StdDevMs": 2.678,
-      "MinMs": 12.637,
-      "MaxMs": 23.442,
-      "Runs": 15,
-      "Checksum": "499999500000"
-    },
-    {
-      "Workload": "array",
-      "Implementation": "Node.js/V8",
-      "MedianMs": 82.378,
-      "MeanMs": 84.885,
-      "StdDevMs": 7.719,
-      "MinMs": 75.512,
-      "MaxMs": 101.158,
-      "Runs": 15,
-      "Checksum": "499999500000"
-    },
-    {
-      "Workload": "array",
-      "Implementation": "Bun/JSC",
-      "MedianMs": 39.509,
-      "MeanMs": 39.675,
-      "StdDevMs": 2.536,
-      "MinMs": 35.814,
-      "MaxMs": 44.955,
-      "Runs": 15,
-      "Checksum": "499999500000"
-    },
-    {
-      "Workload": "array",
-      "Implementation": "Rust",
-      "MedianMs": 17.894,
-      "MeanMs": 18.022,
-      "StdDevMs": 1.499,
-      "MinMs": 16.383,
-      "MaxMs": 21.762,
-      "Runs": 15,
-      "Checksum": "499999500000"
-    },
-    {
-      "Workload": "array",
-      "Implementation": "Java/HotSpot",
-      "MedianMs": 134.995,
-      "MeanMs": 137.456,
-      "StdDevMs": 16.723,
-      "MinMs": 118.789,
-      "MaxMs": 190.092,
-      "Runs": 15,
-      "Checksum": "499999500000"
-    },
-    {
-      "Workload": "array",
-      "Implementation": "C++/MSVC",
-      "MedianMs": 15.224,
-      "MeanMs": 15.841,
-      "StdDevMs": 1.948,
-      "MinMs": 13.889,
-      "MaxMs": 21.57,
-      "Runs": 15,
-      "Checksum": "499999500000"
-    },
-    {
-      "Workload": "object",
-      "Implementation": "Daku",
-      "MedianMs": 13.818,
-      "MeanMs": 14.054,
-      "StdDevMs": 0.76,
-      "MinMs": 13.207,
-      "MaxMs": 15.91,
-      "Runs": 15,
-      "Checksum": "12500032500000"
-    },
-    {
-      "Workload": "object",
-      "Implementation": "Node.js/V8",
-      "MedianMs": 66.973,
-      "MeanMs": 67.746,
-      "StdDevMs": 2.715,
-      "MinMs": 64.401,
-      "MaxMs": 73.609,
-      "Runs": 15,
-      "Checksum": "12500032500000"
-    },
-    {
-      "Workload": "object",
-      "Implementation": "Bun/JSC",
-      "MedianMs": 32.014,
-      "MeanMs": 32.273,
-      "StdDevMs": 1.195,
-      "MinMs": 30.908,
-      "MaxMs": 35.706,
-      "Runs": 15,
-      "Checksum": "12500032500000"
-    },
-    {
-      "Workload": "object",
-      "Implementation": "Rust",
-      "MedianMs": 10.874,
-      "MeanMs": 11.22,
-      "StdDevMs": 0.815,
-      "MinMs": 10.477,
-      "MaxMs": 13.024,
-      "Runs": 15,
-      "Checksum": "12500032500000"
-    },
-    {
-      "Workload": "object",
-      "Implementation": "Java/HotSpot",
-      "MedianMs": 98.583,
-      "MeanMs": 99.122,
-      "StdDevMs": 5.141,
-      "MinMs": 90.884,
-      "MaxMs": 107.053,
-      "Runs": 15,
-      "Checksum": "12500032500000"
-    },
-    {
-      "Workload": "object",
-      "Implementation": "C++/MSVC",
-      "MedianMs": 11.496,
-      "MeanMs": 11.471,
-      "StdDevMs": 0.362,
-      "MinMs": 10.903,
-      "MaxMs": 11.99,
-      "Runs": 15,
-      "Checksum": "12500032500000"
-    },
-    {
-      "Workload": "hof",
-      "Implementation": "Daku",
-      "MedianMs": 13.197,
-      "MeanMs": 13.199,
-      "StdDevMs": 0.788,
-      "MinMs": 12.166,
-      "MaxMs": 15.479,
-      "Runs": 15,
-      "Checksum": "187499250000"
-    },
-    {
-      "Workload": "hof",
-      "Implementation": "Node.js/V8",
-      "MedianMs": 84.072,
-      "MeanMs": 88.294,
-      "StdDevMs": 12.817,
-      "MinMs": 78.635,
-      "MaxMs": 128.551,
-      "Runs": 15,
-      "Checksum": "187499250000"
-    },
-    {
-      "Workload": "hof",
-      "Implementation": "Bun/JSC",
-      "MedianMs": 38.902,
-      "MeanMs": 39.79,
-      "StdDevMs": 2.216,
-      "MinMs": 37.69,
-      "MaxMs": 44.814,
-      "Runs": 15,
-      "Checksum": "187499250000"
-    },
-    {
-      "Workload": "hof",
-      "Implementation": "Rust",
-      "MedianMs": 13.988,
-      "MeanMs": 14.193,
-      "StdDevMs": 0.808,
-      "MinMs": 13.348,
-      "MaxMs": 16.299,
-      "Runs": 15,
-      "Checksum": "187499250000"
-    },
-    {
-      "Workload": "hof",
-      "Implementation": "Java/HotSpot",
-      "MedianMs": 140.236,
-      "MeanMs": 148.958,
-      "StdDevMs": 22.177,
-      "MinMs": 130.12,
-      "MaxMs": 210.373,
-      "Runs": 15,
-      "Checksum": "187499250000"
-    },
-    {
-      "Workload": "hof",
-      "Implementation": "C++/MSVC",
-      "MedianMs": 20.768,
-      "MeanMs": 21.123,
-      "StdDevMs": 1.412,
-      "MinMs": 19.864,
-      "MaxMs": 24.859,
-      "Runs": 15,
-      "Checksum": "187499250000"
-    }
-  ],
-  "startup": [
-    {
-      "Implementation": "Rust",
-      "MedianMs": 13.176,
-      "P10Ms": 11.82,
-      "P90Ms": 33.621,
-      "Runs": 15
-    },
-    {
-      "Implementation": "C++/MSVC",
-      "MedianMs": 39.944,
-      "P10Ms": 17.742,
-      "P90Ms": 269.91,
-      "Runs": 15
-    },
-    {
-      "Implementation": "Node.js/V8",
-      "MedianMs": 74.839,
-      "P10Ms": 69.07,
-      "P90Ms": 83.962,
-      "Runs": 15
-    },
-    {
-      "Implementation": "Java/HotSpot",
-      "MedianMs": 107.048,
-      "P10Ms": 92.377,
-      "P90Ms": 125.65,
-      "Runs": 15
-    },
-    {
-      "Implementation": "Bun/JSC",
-      "MedianMs": 26.519,
-      "P10Ms": 23.892,
-      "P90Ms": 51.334,
-      "Runs": 15
-    },
-    {
-      "Implementation": "Daku AOT",
-      "MedianMs": 14.06,
-      "P10Ms": 12.404,
-      "P90Ms": 23.27,
-      "Runs": 15
-    }
-  ],
-  "memory": [
-    {
-      "Workload": "numeric",
-      "Implementation": "Daku",
-      "MedianPeakWorkingSetMiB": 4.2,
-      "Runs": 5
-    },
-    {
-      "Workload": "numeric",
-      "Implementation": "Node.js/V8",
-      "MedianPeakWorkingSetMiB": 40.27,
-      "Runs": 5
-    },
-    {
-      "Workload": "numeric",
-      "Implementation": "Bun/JSC",
-      "MedianPeakWorkingSetMiB": 15.2,
-      "Runs": 5
-    },
-    {
-      "Workload": "numeric",
-      "Implementation": "Rust",
-      "MedianPeakWorkingSetMiB": 4.01,
-      "Runs": 5
-    },
-    {
-      "Workload": "numeric",
-      "Implementation": "Java/HotSpot",
-      "MedianPeakWorkingSetMiB": 39.38,
-      "Runs": 5
-    },
-    {
-      "Workload": "numeric",
-      "Implementation": "C++/MSVC",
-      "MedianPeakWorkingSetMiB": 3.95,
-      "Runs": 5
-    },
-    {
-      "Workload": "calls",
-      "Implementation": "Daku",
-      "MedianPeakWorkingSetMiB": 4.19,
-      "Runs": 5
-    },
-    {
-      "Workload": "calls",
-      "Implementation": "Node.js/V8",
-      "MedianPeakWorkingSetMiB": 38.46,
-      "Runs": 5
-    },
-    {
-      "Workload": "calls",
-      "Implementation": "Bun/JSC",
-      "MedianPeakWorkingSetMiB": 16.22,
-      "Runs": 5
-    },
-    {
-      "Workload": "calls",
-      "Implementation": "Rust",
-      "MedianPeakWorkingSetMiB": 4.05,
-      "Runs": 5
-    },
-    {
-      "Workload": "calls",
-      "Implementation": "Java/HotSpot",
-      "MedianPeakWorkingSetMiB": 39.41,
-      "Runs": 5
-    },
-    {
-      "Workload": "calls",
-      "Implementation": "C++/MSVC",
-      "MedianPeakWorkingSetMiB": 3.95,
-      "Runs": 5
-    },
-    {
-      "Workload": "array",
-      "Implementation": "Daku",
-      "MedianPeakWorkingSetMiB": 12.06,
-      "Runs": 5
-    },
-    {
-      "Workload": "array",
-      "Implementation": "Node.js/V8",
-      "MedianPeakWorkingSetMiB": 70.76,
-      "Runs": 5
-    },
-    {
-      "Workload": "array",
-      "Implementation": "Bun/JSC",
-      "MedianPeakWorkingSetMiB": 36.43,
-      "Runs": 5
-    },
-    {
-      "Workload": "array",
-      "Implementation": "Rust",
-      "MedianPeakWorkingSetMiB": 13.2,
-      "Runs": 5
-    },
-    {
-      "Workload": "array",
-      "Implementation": "Java/HotSpot",
-      "MedianPeakWorkingSetMiB": 82.84,
-      "Runs": 5
-    },
-    {
-      "Workload": "array",
-      "Implementation": "C++/MSVC",
-      "MedianPeakWorkingSetMiB": 11.58,
-      "Runs": 5
-    },
-    {
-      "Workload": "object",
-      "Implementation": "Daku",
-      "MedianPeakWorkingSetMiB": 4.2,
-      "Runs": 5
-    },
-    {
-      "Workload": "object",
-      "Implementation": "Node.js/V8",
-      "MedianPeakWorkingSetMiB": 40.05,
-      "Runs": 5
-    },
-    {
-      "Workload": "object",
-      "Implementation": "Bun/JSC",
-      "MedianPeakWorkingSetMiB": 16.59,
-      "Runs": 5
-    },
-    {
-      "Workload": "object",
-      "Implementation": "Rust",
-      "MedianPeakWorkingSetMiB": 3.9,
-      "Runs": 5
-    },
-    {
-      "Workload": "object",
-      "Implementation": "Java/HotSpot",
-      "MedianPeakWorkingSetMiB": 39.3,
-      "Runs": 5
-    },
-    {
-      "Workload": "object",
-      "Implementation": "C++/MSVC",
-      "MedianPeakWorkingSetMiB": 3.95,
-      "Runs": 5
-    },
-    {
-      "Workload": "hof",
-      "Implementation": "Daku",
-      "MedianPeakWorkingSetMiB": 8.24,
-      "Runs": 5
-    },
-    {
-      "Workload": "hof",
-      "Implementation": "Node.js/V8",
-      "MedianPeakWorkingSetMiB": 63.49,
-      "Runs": 5
-    },
-    {
-      "Workload": "hof",
-      "Implementation": "Bun/JSC",
-      "MedianPeakWorkingSetMiB": 34.26,
-      "Runs": 5
-    },
-    {
-      "Workload": "hof",
-      "Implementation": "Rust",
-      "MedianPeakWorkingSetMiB": 11.84,
-      "Runs": 5
-    },
-    {
-      "Workload": "hof",
-      "Implementation": "Java/HotSpot",
-      "MedianPeakWorkingSetMiB": 88.96,
-      "Runs": 5
-    },
-    {
-      "Workload": "hof",
-      "Implementation": "C++/MSVC",
-      "MedianPeakWorkingSetMiB": 12.26,
-      "Runs": 5
-    }
-  ],
-  "http": {
-    "workers": 64,
-    "durationSeconds": 4,
-    "warmupSeconds": 1,
-    "repeats": 3,
-    "response": "Hello, World!",
     "results": [
       {
-        "implementation": "Daku AOT",
-        "rps_median": 75996.6494734281,
-        "rps_runs": [
-          41331.2505010023,
-          75996.6494734281,
-          91970.26959214358
-        ],
-        "p50_median_ms": 0.802,
-        "p95_median_ms": 1.144,
-        "p99_median_ms": 1.455,
-        "requests": 841417,
-        "errors": 0
+        "Mode": "GPU",
+        "Runs": 15,
+        "MedianMs": 702.301,
+        "MeanMs": 714.88,
+        "StdDevMs": 40.502,
+        "MinMs": 662.432,
+        "MaxMs": 801.168,
+        "Checksum": "1948070",
+        "SamplesMs": [
+          788.199,
+          738.499,
+          696.788,
+          690.608,
+          801.168,
+          734.813,
+          662.432,
+          749.215,
+          702.301,
+          684.942,
+          717.71,
+          673.785,
+          702.41,
+          679.797,
+          700.531
+        ]
       },
       {
-        "implementation": "Node.js/V8",
-        "rps_median": 26231.42246192085,
-        "rps_runs": [
-          24781.800306440546,
-          26231.42246192085,
-          27333.169727937035
-        ],
-        "p50_median_ms": 2.233,
-        "p95_median_ms": 3.664,
-        "p99_median_ms": 4.577,
-        "requests": 314544,
-        "errors": 0
-      },
-      {
-        "implementation": "Bun/JSC",
-        "rps_median": 44339.767913484015,
-        "rps_runs": [
-          24562.963336767443,
-          44339.767913484015,
-          46608.4072378795
-        ],
-        "p50_median_ms": 1.291,
-        "p95_median_ms": 1.996,
-        "p99_median_ms": 2.598,
-        "requests": 465189,
-        "errors": 0
-      },
-      {
-        "implementation": "Rust",
-        "rps_median": 79910.6835899158,
-        "rps_runs": [
-          47269.8061339911,
-          87632.62728111149,
-          79910.6835899158
-        ],
-        "p50_median_ms": 0.751,
-        "p95_median_ms": 1.106,
-        "p99_median_ms": 1.544,
-        "requests": 862693,
-        "errors": 0
-      },
-      {
-        "implementation": "Java/HotSpot",
-        "rps_median": 44482.52315569506,
-        "rps_runs": [
-          18732.690649166252,
-          44482.52315569506,
-          54510.09561254544
-        ],
-        "p50_median_ms": 1.282,
-        "p95_median_ms": 2.555,
-        "p99_median_ms": 3.73,
-        "requests": 472292,
-        "errors": 0
-      },
-      {
-        "implementation": "C++/MSVC",
-        "rps_median": 81417.46494689552,
-        "rps_runs": [
-          81417.46494689552,
-          82166.04942747728,
-          80475.44026967644
-        ],
-        "p50_median_ms": 0.719,
-        "p95_median_ms": 1.097,
-        "p99_median_ms": 1.784,
-        "requests": 980557,
-        "errors": 0
+        "Mode": "CPU",
+        "Runs": 15,
+        "MedianMs": 2447.045,
+        "MeanMs": 2452.647,
+        "StdDevMs": 43.507,
+        "MinMs": 2408.794,
+        "MaxMs": 2575.54,
+        "Checksum": "1948070",
+        "SamplesMs": [
+          2456.737,
+          2502.017,
+          2423.815,
+          2447.045,
+          2452.291,
+          2476.116,
+          2415.255,
+          2575.54,
+          2417.121,
+          2428.202,
+          2450.453,
+          2428.367,
+          2424.385,
+          2408.794,
+          2483.563
+        ]
       }
     ]
   }
