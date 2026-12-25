@@ -4,6 +4,7 @@
   "description": "Syntax highlighting and one-click native Run/Build for Daku (.daku) by Raj Varu",
   "version": "0.1.0",
   "publisher": "rajvaru",
+  "icon": "images/daku-icon.png",
   "engines": {
     "vscode": "^1.80.0"
   },

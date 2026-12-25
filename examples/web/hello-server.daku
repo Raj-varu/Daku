@@ -1,0 +1,3 @@
+// Start a small HTTP server on port 3001.
+// Run it with: daku run examples/web/hello-server.daku
+Daku.serve(3001, "Hello from Daku HTTP!");

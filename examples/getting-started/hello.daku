@@ -1,0 +1,4 @@
+// A small first Daku program.
+let name = "Daku";
+console.log("Hello from Daku!");
+console.log(name);
