@@ -1,0 +1,6 @@
+// Exported ES module in Daku!
+export function square(n: number): number {
+    return n * n;
+}
+
+export const MAGIC_OFFSET = 42;

@@ -1,0 +1,24 @@
+// Daku Phase 3 Test — Arrow Functions, Closures (Lambda Lifting) & HOF Specialization!
+
+const add = (a, b) => a + b;
+console.log("add(15, 27):");
+console.log(add(15, 27));
+
+// Closure capturing outer variable `factor` — lifted to native register args!
+const factor = 10;
+const scale = (x) => x * factor;
+console.log("scale(7):");
+console.log(scale(7));
+
+// Higher-order array methods — specialized into zero-allocation inline loops!
+const nums = [1, 2, 3, 4, 5, 6];
+const doubled = nums.map(x => x * 2);
+const big = doubled.filter(x => x > 6);
+const total = big.reduce((acc, x) => acc + x, 0);
+
+console.log("doubled:");
+console.log(doubled);
+console.log("filtered (> 6):");
+console.log(big);
+console.log("reduced sum:");
+console.log(total);

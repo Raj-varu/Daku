@@ -1,0 +1,63 @@
+{
+  "name": "daku-lang",
+  "displayName": "Daku Language",
+  "description": "Syntax highlighting and one-click native Run/Build for Daku (.daku) by Raj Varu",
+  "version": "0.1.0",
+  "publisher": "rajvaru",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:daku"],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "daku",
+        "aliases": ["Daku", "daku"],
+        "extensions": [".daku"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "daku",
+        "scopeName": "source.daku",
+        "path": "./syntaxes/daku.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "daku.runFile",
+        "title": "Daku: Run File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "daku.buildFile",
+        "title": "Daku: Build Native Binary",
+        "icon": "$(tools)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "when": "resourceLangId == daku",
+          "command": "daku.runFile",
+          "group": "navigation"
+        },
+        {
+          "when": "resourceLangId == daku",
+          "command": "daku.buildFile",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "daku.runFile",
+        "key": "ctrl+alt+r",
+        "when": "editorLangId == daku"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+[package]
+name = "daku-runtime"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+wgpu = "24"
+pollster = "0.4"
+bytemuck = { version = "1", features = ["derive"] }
+redb = "2"
+memchr = "2"
+core_affinity = "0.8"
+sonic-rs = "0.3"

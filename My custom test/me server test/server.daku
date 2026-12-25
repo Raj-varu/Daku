@@ -1,0 +1,9 @@
+let a = 10000000;
+
+const start = Date.now();
+let b = 10;
+while (a > b) {
+    a--;
+// print(a);
+}
+print(Date.now() - start);

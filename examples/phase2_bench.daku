@@ -1,0 +1,33 @@
+// Phase 2 Benchmark: 1,000,000 Array Push + Sum & 1,000,000 Object Property Reads/Writes
+
+let t1 = Date.now();
+let arr = [];
+let i = 0;
+while (i < 1000000) {
+    arr.push(i);
+    i++;
+}
+let sum = 0;
+let j = 0;
+while (j < arr.length) {
+    sum = sum + arr[j];
+    j++;
+}
+let t2 = Date.now() - t1;
+console.log("Daku Array 1M push+sum (ms):");
+console.log(t2);
+console.log(sum);
+
+let t3 = Date.now();
+let obj = { a: 1, b: 2, c: 3 };
+let k = 0;
+let acc = 0;
+while (k < 1000000) {
+    obj.a = k;
+    acc = acc + obj.a + obj.b;
+    k++;
+}
+let t4 = Date.now() - t3;
+console.log("Daku Object 1M prop read/write (ms):");
+console.log(t4);
+console.log(acc);

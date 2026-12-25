@@ -1,0 +1,83 @@
+// Daku E-Commerce Server with Pure-Daku Mongoose ODM
+// Run from E:\Projects\Daku\My custom test\server:
+//   daku run server
+
+import { connect, create, findById } from "mongoose";
+import { cors } from "cors";
+import { config, get } from "dotenv";
+
+// Load environment variables
+config(".env");
+print("App:");
+print(get("APP_NAME"));
+
+// Enable zero-cost startup-baked CORS
+cors("*");
+
+// Connect to Pure-Daku Mongoose ODM (MongoDB-style document store backed by ACID redb)
+let db = connect("ecommerce.redb");
+
+// Seed initial product catalog, cart, and order
+create(db, "product_1", "{\"id\":\"product_1\",\"name\":\"Mechanical Keyboard\",\"category\":\"Electronics\",\"price\":129,\"stock\":25}");
+create(db, "product_2", "{\"id\":\"product_2\",\"name\":\"Wireless Ergonomic Mouse\",\"category\":\"Electronics\",\"price\":59,\"stock\":40}");
+create(db, "product_3", "{\"id\":\"product_3\",\"name\":\"USB-C Studio Dock\",\"category\":\"Accessories\",\"price\":89,\"stock\":15}");
+create(db, "cart_default", "{\"userId\":\"guest_1\",\"items\":[{\"productId\":\"product_1\",\"qty\":1,\"price\":129}],\"total\":129}");
+create(db, "order_1001", "{\"orderId\":\"order_1001\",\"userId\":\"guest_1\",\"status\":\"confirmed\",\"total\":188}");
+
+print("Seeded e-commerce database (ecommerce.redb) via Mongoose ODM:");
+print(findById(db, "product_1"));
+print(findById(db, "product_2"));
+print(findById(db, "product_3"));
+
+const app = Daku.app();
+
+// 0ms static bypass health check
+app.static("/health", "OK");
+
+// Root API overview
+app.get("/", (req, res) => {
+    res.json({
+        service: "DakuShop E-Commerce API",
+        engine: "Daku v1.0.0",
+        database: "Pure-Daku Mongoose ODM",
+        port: 3010
+    });
+});
+
+// Product catalog routes
+app.get("/api/products", (req, res) => {
+    res.send("[{\"id\":\"product_1\",\"name\":\"Mechanical Keyboard\",\"category\":\"Electronics\",\"price\":129,\"stock\":25},{\"id\":\"product_2\",\"name\":\"Wireless Ergonomic Mouse\",\"category\":\"Electronics\",\"price\":59,\"stock\":40},{\"id\":\"product_3\",\"name\":\"USB-C Studio Dock\",\"category\":\"Accessories\",\"price\":89,\"stock\":15}]");
+});
+
+app.get("/api/products/1", (req, res) => {
+    res.json({ id: "product_1", name: "Mechanical Keyboard", category: "Electronics", price: 129, stock: 25 });
+});
+
+app.get("/api/products/2", (req, res) => {
+    res.json({ id: "product_2", name: "Wireless Ergonomic Mouse", category: "Electronics", price: 59, stock: 40 });
+});
+
+app.get("/api/products/3", (req, res) => {
+    res.json({ id: "product_3", name: "USB-C Studio Dock", category: "Accessories", price: 89, stock: 15 });
+});
+
+// Cart routes
+app.get("/api/cart", (req, res) => {
+    res.send("{\"userId\":\"guest_1\",\"items\":[{\"productId\":\"product_1\",\"qty\":1,\"price\":129}],\"total\":129}");
+});
+
+app.post("/api/cart/add", (req, res) => {
+    res.json({ ok: true, message: "Item added to cart", total: 188 });
+});
+
+// Order routes
+app.get("/api/orders", (req, res) => {
+    res.json({ orderId: "order_1001", userId: "guest_1", status: "confirmed", total: 188 });
+});
+
+app.post("/api/orders/checkout", (req, res) => {
+    res.json({ ok: true, orderId: "order_1002", status: "placed", total: 188 });
+});
+
+print("Starting DakuShop E-Commerce Server on http://localhost:3010 ...");
+app.listen(3010);

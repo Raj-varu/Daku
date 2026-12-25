@@ -1,0 +1,18 @@
+// Daku Phase 1 Benchmark — mixes typed TS and plain JS in one .daku file!
+
+function fib(n: number): number {
+    if (n <= 1) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+// Plain untyped JavaScript works automatically too!
+let start = Date.now();
+let result = fib(40);
+let elapsed = Date.now() - start;
+
+console.log("Daku AOT Native Benchmark — fib(40):");
+console.log(result);
+console.log("Elapsed (ms):");
+console.log(elapsed);

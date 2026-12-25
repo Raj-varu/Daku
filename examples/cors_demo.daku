@@ -1,0 +1,10 @@
+// Daku Pure-Daku CORS Demo & Benchmark
+// Run with: daku run examples/cors_demo
+
+import { cors } from "cors";
+
+cors("*");
+
+const app = Daku.app();
+app.static("/hello", "Hello with Zero-Cost Daku CORS!");
+app.listen(3008);

@@ -1,0 +1,26 @@
+{
+  "framework": "daku",
+  "tests": [
+    {
+      "default": {
+        "plaintext_url": "/plaintext",
+        "json_url": "/json",
+        "port": 8080,
+        "approach": "Realistic",
+        "classification": "Micro",
+        "database": "None",
+        "framework": "daku",
+        "language": "Daku",
+        "flavor": "None",
+        "orm": "Raw",
+        "platform": "Daku",
+        "webserver": "Daku",
+        "os": "Linux",
+        "database_os": "Linux",
+        "display_name": "daku",
+        "notes": "Pure-Rust AOT JavaScript & TypeScript compiler and zero-alloc HTTP runtime by Raj Varu",
+        "versus": "None"
+      }
+    }
+  ]
+}

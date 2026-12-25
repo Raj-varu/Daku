@@ -1,0 +1,16 @@
+[package]
+name = "daku-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "daku"
+path = "src/main.rs"
+
+[dependencies]
+daku-ir = { path = "../daku-ir" }
+daku-opt = { path = "../daku-opt" }
+daku-frontend = { path = "../daku-frontend" }
+daku-codegen = { path = "../daku-codegen" }
+clap = { version = "4", features = ["derive"] }

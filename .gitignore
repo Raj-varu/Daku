@@ -1,0 +1,37 @@
+# Rust/Cargo outputs
+/target/
+**/target/
+
+# JavaScript build and dependency outputs
+node_modules/
+**/node_modules/
+website/dist/
+
+# Local compiler and benchmark artifacts
+**/.daku/
+benchmarks/cross-language/build/
+benchmarks/cross-language/tools/
+benchmarks/cross-language/http_load.py
+benchmarks/cross-language/reports/report-*.md
+benchmarks/cross-language/reports/report-*.json
+
+# Generated binaries, debug files, and database stores
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.o
+*.a
+*.vsix
+*.redb
+*.log
+examples/daku_io_test.txt
+
+# Local environment configuration
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example

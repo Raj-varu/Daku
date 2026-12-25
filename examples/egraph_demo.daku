@@ -1,0 +1,19 @@
+// Daku E-Graph Equality Saturation Superoptimizer Demo
+// Run with: daku run examples/egraph_demo
+
+function compute(a: number, b: number, c: number): number {
+    // E-graph automatically factors `(a * b + a * c)` -> `a * (b + c)`
+    // and cancels `+ (b - b)` -> `0` and `* 1` -> identity!
+    return ((a * b + a * c) + (b - b)) * 1;
+}
+
+let t1 = Date.now();
+let sum = 0;
+for (let i = 0; i < 10000000; i++) {
+    sum = sum + compute(i, 3, 7);
+}
+let t2 = Date.now() - t1;
+print("Daku E-Graph Superoptimized 10M calls (ms):");
+print(t2);
+print("Result:");
+print(sum);

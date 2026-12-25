@@ -1,0 +1,4 @@
+// Daku Native Zero-Allocation HTTP/1.1 Server
+// Run with: daku run examples/http_server.daku
+
+Daku.serve(3001, "Hello from Daku HTTP!");

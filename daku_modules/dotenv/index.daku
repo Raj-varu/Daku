@@ -1,0 +1,14 @@
+// Daku dotenv Package — Written in 100% Pure Daku Language!
+// Lock-free thread-local .env caching for nanosecond lookups.
+// Usage:
+//   import { config, get } from "dotenv";
+//   config(".env");
+//   print(get("APP_NAME"));
+
+export function config(path: string): number {
+    return Daku.envLoad(path);
+}
+
+export function get(key: string): any {
+    return Daku.envGet(key);
+}

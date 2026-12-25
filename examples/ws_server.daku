@@ -1,0 +1,3 @@
+// Daku Zero-Allocation RFC 6455 WebSocket Server
+// Run with: daku run examples/ws_server.daku
+Daku.wsServe(4002);

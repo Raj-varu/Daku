@@ -1,0 +1,19 @@
+// 03: Arrow Functions, Closures & map/filter/reduce
+// Run with: daku run 03_closures_hof
+
+const tax = 2;
+const addTax = (price) => price + tax;
+print("Price with tax:");
+print(addTax(48));
+
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const tripled = numbers.map(x => x * 3);
+const bigOnly = tripled.filter(x => x > 15);
+const sum = bigOnly.reduce((acc, x) => acc + x, 0);
+
+print("Tripled:");
+print(tripled);
+print("Filtered (> 15):");
+print(bigOnly);
+print("Sum:");
+print(sum);

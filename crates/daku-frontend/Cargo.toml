@@ -1,0 +1,13 @@
+[package]
+name = "daku-frontend"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+daku-ir = { path = "../daku-ir" }
+oxc_allocator = "0.56"
+oxc_ast = "0.56"
+oxc_parser = "0.56"
+oxc_span = "0.56"
+thiserror = "2"

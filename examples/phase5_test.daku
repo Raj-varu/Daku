@@ -1,0 +1,16 @@
+// Phase 5 Test — Multi-file ES Modules, `for` loops, and Whole-Program AOT Optimization!
+import { square, MAGIC_OFFSET } from "./math_utils.daku";
+
+console.log("Imported square(12) + MAGIC_OFFSET:");
+console.log(square(12) + MAGIC_OFFSET);
+
+// Classic JS `for` loop — automatically optimized with 4x unrolling by daku-opt!
+let t1 = Date.now();
+let total = 0;
+for (let i = 0; i < 10000000; i++) {
+    total = total + i * 2 + 1;
+}
+let t2 = Date.now() - t1;
+console.log("Daku 10M for-loop (ms):");
+console.log(t2);
+console.log(total);

@@ -1,0 +1,14 @@
+// Daku Mongoose ODM — Written in 100% Pure Daku Language!
+// Built directly on Daku's low-level storage primitives (`Daku.kvOpen`, `Daku.kvSet`, `Daku.kvGet`).
+
+export function connect(dbPath: string): number {
+    return Daku.kvOpen(dbPath);
+}
+
+export function create(db: number, id: string, doc: string): number {
+    return Daku.kvSet(db, id, doc);
+}
+
+export function findById(db: number, id: string): any {
+    return Daku.kvGet(db, id);
+}

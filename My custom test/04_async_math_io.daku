@@ -1,0 +1,23 @@
+// 04: Async/Await, Math Intrinsics & File I/O
+// Run with: daku run 04_async_math_io
+
+const doubleAsync = async (n) => await Promise.resolve(n * 2);
+
+let t0 = Date.now();
+let ans = await doubleAsync(21);
+print("Async result:");
+print(ans);
+
+print("Math.max(12, 99):");
+print(Math.max(12, 99));
+print("Math.abs(-42):");
+print(Math.abs(-42));
+print("Math.sqrt(144):");
+print(Math.sqrt(144));
+
+fs.writeFileSync("note.txt", "Written natively by Daku!");
+print("Read from note.txt:");
+print(fs.readFileSync("note.txt"));
+
+print("Total time (ms):");
+print(Date.now() - t0);

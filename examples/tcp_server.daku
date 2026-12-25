@@ -1,0 +1,3 @@
+// Daku Zero-Allocation Raw TCP Server
+// Run with: daku run examples/tcp_server.daku
+Daku.tcpServe(4001);

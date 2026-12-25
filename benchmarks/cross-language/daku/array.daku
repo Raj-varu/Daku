@@ -1,0 +1,14 @@
+let values = [];
+let i = 0;
+while (i < 1000000) {
+    values.push(i);
+    i++;
+}
+let checksum = 0;
+let j = 0;
+while (j < values.length) {
+    checksum = checksum + values[j];
+    j++;
+}
+print("RESULT|array|");
+print(checksum);

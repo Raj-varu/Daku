@@ -1,0 +1,9 @@
+// Daku Native Zero-Allocation HTTP Router
+// Run with: daku run examples/http_router.daku
+
+Daku.get("/", "Welcome to Daku HTTP Router!");
+Daku.get("/health", "OK");
+Daku.json("/api/info", { engine: "Daku", author: "Raj Varu", fast: true });
+Daku.post("/api/submit", "Submitted!");
+
+Daku.listen(3005);

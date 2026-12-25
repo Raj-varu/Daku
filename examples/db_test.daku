@@ -1,0 +1,22 @@
+// Daku Pure-Rust Embedded Database (`redb`) Test & Benchmark
+// Run with: daku run examples/db_test.daku
+
+let db = Daku.kvOpen("examples/daku_store.redb");
+Daku.kvSet(db, "author", "Raj Varu");
+Daku.kvSet(db, "engine", "Daku Pure-Rust AOT");
+
+print("Author:");
+print(Daku.kvGet(db, "author"));
+print("Engine:");
+print(Daku.kvGet(db, "engine"));
+
+// Benchmark 100,000 ACID B-Tree reads!
+let t1 = Date.now();
+let i = 0;
+while (i < 100000) {
+    let _v = Daku.kvGet(db, "engine");
+    i++;
+}
+let t2 = Date.now() - t1;
+print("Daku redb 100,000 ACID B-Tree reads (ms):");
+print(t2);

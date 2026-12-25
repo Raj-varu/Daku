@@ -1,0 +1,10 @@
+let item = { x: 0, y: 7 };
+let checksum = 0;
+let i = 0;
+while (i < 5000000) {
+    item.x = i;
+    checksum = checksum + item.x + item.y;
+    i++;
+}
+print("RESULT|object|");
+print(checksum);

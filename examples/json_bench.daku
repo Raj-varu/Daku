@@ -1,0 +1,16 @@
+// Daku SIMD JSON.parse (sonic-rs AVX2) Demo & Benchmark
+// Run with: daku run examples/json_bench
+
+let parsed = JSON.parse("{\"engine\":\"Daku\",\"author\":\"Raj Varu\",\"version\":2,\"fast\":true}");
+print("Parsed JSON:");
+print(parsed);
+
+let t1 = Date.now();
+let i = 0;
+while (i < 100000) {
+    let _p = JSON.parse("{\"engine\":\"Daku\",\"author\":\"Raj Varu\",\"version\":2,\"fast\":true}");
+    i++;
+}
+let t2 = Date.now() - t1;
+print("Daku SIMD JSON.parse 100,000 calls (ms):");
+print(t2);

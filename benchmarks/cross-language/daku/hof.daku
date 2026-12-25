@@ -1,0 +1,11 @@
+let values = [];
+let i = 0;
+while (i < 500000) {
+    values.push(i);
+    i++;
+}
+let mapped = values.map(x => x * 2);
+let filtered = mapped.filter(x => x > 500000);
+let checksum = filtered.reduce((acc, x) => acc + x, 0);
+print("RESULT|hof|");
+print(checksum);

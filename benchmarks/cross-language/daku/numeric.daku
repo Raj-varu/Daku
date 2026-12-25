@@ -1,0 +1,8 @@
+let checksum = 0;
+let i = 0;
+while (i < 50000000) {
+    checksum = checksum + i;
+    i++;
+}
+print("RESULT|numeric|");
+print(checksum);

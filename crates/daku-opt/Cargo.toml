@@ -1,0 +1,9 @@
+[package]
+name = "daku-opt"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+daku-ir = { path = "../daku-ir" }
+egg = "0.9"

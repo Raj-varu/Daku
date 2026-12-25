@@ -1,0 +1,14 @@
+// Daku Pure-Daku dotenv Demo
+// Run with: daku run examples/dotenv_demo
+
+import { config, get } from "dotenv";
+
+let count = config("examples/.env");
+print("Loaded env vars:");
+print(count);
+print("APP_NAME:");
+print(get("APP_NAME"));
+print("APP_AUTHOR:");
+print(get("APP_AUTHOR"));
+print("PORT:");
+print(get("PORT"));

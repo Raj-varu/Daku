@@ -1,0 +1,14 @@
+// Pure-Daku Mongoose ODM Demo
+// Run with: daku run examples/mongoose_demo
+
+import { connect, create, findById } from "mongoose";
+
+let db = connect("daku_pure_mongoose.redb");
+
+create(db, "user_1", "{ name: 'Raj Varu', role: 'creator', score: 100 }");
+create(db, "user_2", "{ name: 'Daku', role: 'language', score: 999 }");
+
+print("Found user_1 (written in 100% Daku!):");
+print(findById(db, "user_1"));
+print("Found user_2:");
+print(findById(db, "user_2"));

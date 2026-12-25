@@ -1,0 +1,9 @@
+// Daku CORS Package — Written in 100% Pure Daku Language!
+// Zero-allocation startup header baking: adds 0ns per-request latency!
+// Usage:
+//   import { cors } from "cors";
+//   cors("*");
+
+export function cors(origin: string): number {
+    return Daku.cors(origin);
+}

@@ -1,0 +1,32 @@
+// Phase 3 Benchmark: 10M Closure Calls + 1M HOF (map -> filter -> reduce)
+
+const factor = 3;
+const offset = 7;
+const transform = (x) => x * factor + offset;
+
+let t1 = Date.now();
+let c_sum = 0;
+let i = 0;
+while (i < 10000000) {
+    c_sum = c_sum + transform(i);
+    i++;
+}
+let t2 = Date.now() - t1;
+console.log("Daku 10M Closure Calls (ms):");
+console.log(t2);
+console.log(c_sum);
+
+let t3 = Date.now();
+let arr = [];
+let k = 0;
+while (k < 1000000) {
+    arr.push(k);
+    k++;
+}
+let mapped = arr.map(x => x * 2);
+let filtered = mapped.filter(x => x > 1000000);
+let total = filtered.reduce((acc, x) => acc + x, 0);
+let t4 = Date.now() - t3;
+console.log("Daku 1M HOF map->filter->reduce (ms):");
+console.log(t4);
+console.log(total);

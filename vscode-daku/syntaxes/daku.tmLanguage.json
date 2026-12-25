@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Daku",
+  "scopeName": "source.daku",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#builtins" },
+    { "include": "#numbers" },
+    { "include": "#functions" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.daku", "match": "//.*$" },
+        { "name": "comment.block.daku", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        { "name": "string.quoted.double.daku", "begin": "\"", "end": "\"", "patterns": [{ "name": "constant.character.escape.daku", "match": "\\\\." }] },
+        { "name": "string.quoted.single.daku", "begin": "'", "end": "'", "patterns": [{ "name": "constant.character.escape.daku", "match": "\\\\." }] }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.daku", "match": "\\b(if|else|for|while|return|import|export|from|async|await)\\b" },
+        { "name": "storage.type.daku", "match": "\\b(let|const|var|function)\\b" },
+        { "name": "constant.language.daku", "match": "\\b(true|false|null|undefined)\\b" }
+      ]
+    },
+    "types": {
+      "patterns": [
+        { "name": "support.type.primitive.daku", "match": "\\b(number|string|boolean|void|i64|f64|bool|str)\\b" }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        { "name": "support.class.builtin.daku", "match": "\\b(console|Math|JSON|Date|Promise|fs|print)\\b" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.daku", "match": "\\b[0-9]+(\\.[0-9]+)?\\b" }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        { "name": "entity.name.function.daku", "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()" }
+      ]
+    }
+  }
+}

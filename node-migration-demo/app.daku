@@ -1,0 +1,13 @@
+import { greeting } from './utils.daku';
+
+const app = Daku.app();
+
+app.get("/", (req, res) => {
+    res.send("Welcome! This Node.js Express app now runs natively on Daku!");
+});
+
+app.get("/api/status", (req, res) => {
+    res.json({ status: "ok", migrated: true, runtime: "Daku" });
+});
+
+app.listen(3020);

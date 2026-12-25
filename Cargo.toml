@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/daku-ir",
+    "crates/daku-opt",
+    "crates/daku-frontend",
+    "crates/daku-runtime",
+    "crates/daku-codegen",
+    "crates/daku-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Raj Varu"]

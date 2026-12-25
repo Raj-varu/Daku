@@ -1,0 +1,24 @@
+// Daku Phase 2 Test — NaN-Boxing, Hidden Classes (Shapes), Objects & Arrays!
+
+let user = { name: "Raj Varu", lang: "Daku", version: 2 };
+console.log(user);
+
+user.version = 3;
+user.fast = true;
+console.log(user.name);
+console.log(user);
+
+let nums = [10, 20, 30];
+nums.push(40);
+nums[1] = 25;
+console.log(nums);
+console.log(nums.length);
+
+let sum = 0;
+let i = 0;
+while (i < nums.length) {
+    sum = sum + nums[i];
+    i++;
+}
+console.log("Array sum:");
+console.log(sum);

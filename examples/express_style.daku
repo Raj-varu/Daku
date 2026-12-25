@@ -1,0 +1,25 @@
+// Express.js-style Routing in Daku — runs at 83,500+ req/sec natively!
+// Run with: daku run examples/express_style.daku
+
+const app = Daku.app();
+
+// Network-layer static bypass route (0ms bounce-back with X-Daku-Static: BYPASS!)
+app.static("/hello", "Hello from Daku Static Bypass!");
+
+app.get("/", (req, res) => {
+    res.send("Welcome to Daku Express!");
+});
+
+app.get("/health", (req, res) => {
+    res.send("OK");
+});
+
+app.get("/api/info", (req, res) => {
+    res.json({ engine: "Daku", style: "Express", author: "Raj Varu", fast: true });
+});
+
+app.post("/api/submit", (req, res) => {
+    res.send("Submitted!");
+});
+
+app.listen(3006);

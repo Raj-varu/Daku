@@ -1,0 +1,17 @@
+// Daku WebGPU Auto-Offloading Demo (`wgpu` + WGSL Compute Shaders)
+// Run with: daku run examples/gpu_bench.daku
+
+print(Daku.gpuInfo());
+
+// Warm up GPU pipeline
+let _w = Daku.gpuCompute(100000);
+
+// 2,000,000 parallel trig-compute elements (64 iterations each = 128M trig ops!)
+let t1 = Date.now();
+let checksum = Daku.gpuCompute(2000000);
+let t2 = Date.now() - t1;
+
+print("Daku WebGPU 128M trig ops (ms):");
+print(t2);
+print("Checksum:");
+print(checksum);

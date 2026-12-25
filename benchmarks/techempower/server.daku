@@ -1,0 +1,15 @@
+// TechEmpower Framework Benchmarks — Daku Implementation
+// Spec:
+//   GET /plaintext -> "Hello, World!" (text/plain)
+//   GET /json      -> {"message":"Hello, World!"} (application/json)
+//   Port: 8080
+
+const app = Daku.app();
+
+app.static("/plaintext", "Hello, World!");
+
+app.get("/json", (req, res) => {
+    res.json({ message: "Hello, World!" });
+});
+
+app.listen(8080);
