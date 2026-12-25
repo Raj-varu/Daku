@@ -48,7 +48,7 @@ See the [installation and usage guide](docs/GETTING_STARTED.md) for platform-spe
 
 ## Example projects
 
-The [`examples/`](examples/README.md) directory contains small, focused programs for language basics, functions and arrays, HTTP and TCP servers, databases, and other runtime features. Start with [`hello.daku`](examples/getting-started/hello.daku) and [`hello-server.daku`](examples/web/hello-server.daku).
+The [`examples/`](examples/README.md) directory contains small, focused programs for language basics, functions and arrays, HTTP and TCP servers, databases, and other runtime features. Start with [`hello.daku`](examples/getting-started/hello.daku), then see the [static HTTP route](examples/web/static-route.daku) and [GPU compute demo](examples/gpu/compute-offload.daku).
 
 ## Benchmark snapshot
 

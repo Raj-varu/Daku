@@ -1,0 +1,7 @@
+// Register a prebuilt text response at /hello.
+// Run from the repository root: daku run examples/web/static-route.daku
+// Then open http://127.0.0.1:3010/hello
+
+const app = Daku.app();
+app.static("/hello", "Hello from a Daku static route!");
+app.listen(3010);

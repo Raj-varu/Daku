@@ -117,6 +117,26 @@ Open a `.daku` file. Use the play button or `Ctrl+Alt+R` to run it; use the buil
 
 The benchmark suite and recorded comparison are in [`../benchmarks/cross-language/`](../benchmarks/cross-language/README.md). Benchmark numbers depend on machine, compiler versions, options, and workload; read the report methodology before drawing comparisons.
 
+## GPU compute example
+
+The [`compute-offload.daku`](../examples/gpu/compute-offload.daku) sample prints the detected GPU status and runs Daku's built-in compute workload. Configure the `gpu` value in the project-root `daku.config`:
+
+```toml
+gpu = "auto" # or "true" to request GPU use, or "false" to force CPU
+```
+
+In `auto` mode, workloads under 100,000 elements use the CPU; larger workloads try the available GPU and fall back to the CPU if no GPU is available. The current API demonstrates offloading with a built-in workload. It does not yet compile arbitrary Daku functions into user-authored GPU kernels.
+
+## Static HTTP route example
+
+Run [`static-route.daku`](../examples/web/static-route.daku), then visit `http://127.0.0.1:3010/hello`:
+
+```sh
+daku run examples/web/static-route.daku
+```
+
+`app.static(path, body)` registers a constant text response at that route. It does not serve files from a directory.
+
 ## Troubleshooting
 
 - **`cargo` is not recognized:** install Rust using [rustup](https://www.rust-lang.org/tools/install), then open a new terminal.

@@ -15,6 +15,7 @@ Start with the small samples below, then browse the older phase and runtime demo
 | Example | What it shows |
 |---|---|
 | [`web/hello-server.daku`](web/hello-server.daku) | Smallest HTTP server example |
+| [`web/static-route.daku`](web/static-route.daku) | A prebuilt text response registered at a URL path |
 | [`http_server.daku`](http_server.daku) | HTTP response server |
 | [`http_router.daku`](http_router.daku) | Route handling |
 | [`express_style.daku`](express_style.daku) | Express-style routing API example |
@@ -31,6 +32,11 @@ Start with the small samples below, then browse the older phase and runtime demo
 | [`dotenv_demo.daku`](dotenv_demo.daku) | Environment configuration API example |
 | [`json_bench.daku`](json_bench.daku) | JSON workload |
 | [`gpu_bench.daku`](gpu_bench.daku) | GPU workload example |
+| [`gpu/compute-offload.daku`](gpu/compute-offload.daku) | GPU status, threshold-based compute demo, and CPU fallback |
+
+The current GPU API exposes a built-in compute workload through `Daku.gpuCompute(n)`. It demonstrates WebGPU offloading and fallback behavior; it does not yet accept arbitrary user-defined GPU kernels. Set `gpu = "auto"`, `gpu = "true"`, or `gpu = "false"` in `daku.config` to select the mode. In auto mode, workloads below 100,000 elements stay on the CPU.
+
+`app.static(path, body)` registers a constant text response for a URL path. It is a static route response, not a directory or file server. See [`web/static-route.daku`](web/static-route.daku).
 
 ## Compiler and optimization demonstrations
 

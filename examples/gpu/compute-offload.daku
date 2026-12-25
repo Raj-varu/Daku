@@ -1,0 +1,15 @@
+// Daku's current GPU compute demo.
+// Run from the repository root: daku run examples/gpu/compute-offload.daku
+// daku.config controls this with gpu = "auto", "true", or "false".
+
+print(Daku.gpuInfo());
+
+// Daku.gpuCompute runs Daku's built-in workload. In auto mode, workloads
+// smaller than 100,000 elements use the CPU; larger workloads try the GPU.
+let smallChecksum = Daku.gpuCompute(1000);
+print("Small workload checksum (CPU in auto mode):");
+print(smallChecksum);
+
+let largeChecksum = Daku.gpuCompute(200000);
+print("Large workload checksum:");
+print(largeChecksum);
